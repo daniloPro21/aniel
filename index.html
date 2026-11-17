@@ -1,455 +1,1145 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Annie & Daniel — Notre mariage, le 12 décembre 2026</title>
-<meta name="description" content="Annie et Daniel vous invitent à leur mariage le 12 décembre 2026 à Kondengui. Retrouvez votre billet et votre table grâce à votre code d’invitation.">
-<meta name="theme-color" content="#03110C">
-<script>try { if (localStorage.getItem('ad-theme') === 'light') { document.documentElement.classList.add('light'); document.querySelector('meta[name=theme-color]').content = '#FBF7EF'; } } catch (e) {}</script>
-<meta property="og:title" content="Annie & Daniel — Notre mariage">
-<meta property="og:description" content="12 décembre 2026 — Bénédiction à 12h00, soirée dansante à 20h00.">
-<meta property="og:image" content="/couple.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💍%3C/text%3E%3C/svg%3E">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Annie & Daniel — Notre mariage, le 12 décembre 2026</title>
+    <meta
+      name="description"
+      content="Annie et Daniel vous invitent à leur mariage le 12 décembre 2026 à Kondengui. Retrouvez votre billet et votre table grâce à votre code d’invitation."
+    />
+    <meta name="theme-color" content="#03110C" />
+    <script>
+      try {
+        if (localStorage.getItem("ad-theme") === "light") {
+          document.documentElement.classList.add("light");
+          document.querySelector("meta[name=theme-color]").content = "#FBF7EF";
+        }
+      } catch (e) {}
+    </script>
+    <meta property="og:title" content="Annie & Daniel — Notre mariage" />
+    <meta
+      property="og:description"
+      content="12 décembre 2026 — Bénédiction à 12h00, soirée dansante à 20h00."
+    />
+    <meta property="og:image" content="/couple.jpg" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💍%3C/text%3E%3C/svg%3E"
+    />
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Great+Vibes&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
 
-<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
-<script src="/ticket.js?v=2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script src="/ticket.js?v=2"></script>
 
-<style>
-  /* Couleurs : variables --nuit, --ivoire, --or-… définies dans styles/input.css (mode sombre / clair) */
-  :root { --ease: cubic-bezier(.16,1,.3,1); }
-  html { scroll-behavior: smooth; background: rgb(var(--nuit)); }
-  body { font-family: Inter, system-ui, sans-serif; background: rgb(var(--nuit)); color: rgb(var(--ivoire)); transition: background-color .6s ease, color .6s ease; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-  body.locked { overflow: hidden; }
-  section[id] { scroll-margin-top: 5rem; }
-  .font-display { font-variant-numeric: lining-nums; }
-  ::selection { background: rgb(var(--or-500)); color: rgb(var(--nuit)); }
-  :focus-visible { outline: 2px solid rgb(var(--or-300)); outline-offset: 3px; border-radius: 6px; }
+    <style>
+      /* Couleurs : variables --nuit, --ivoire, --or-… définies dans styles/input.css (mode sombre / clair) */
+      :root {
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      html {
+        scroll-behavior: smooth;
+        background: rgb(var(--nuit));
+      }
+      body {
+        font-family: Inter, system-ui, sans-serif;
+        background: rgb(var(--nuit));
+        color: rgb(var(--ivoire));
+        transition:
+          background-color 0.6s ease,
+          color 0.6s ease;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      body.locked {
+        overflow: hidden;
+      }
+      section[id] {
+        scroll-margin-top: 5rem;
+      }
+      .font-display {
+        font-variant-numeric: lining-nums;
+      }
+      ::selection {
+        background: rgb(var(--or-500));
+        color: rgb(var(--nuit));
+      }
+      :focus-visible {
+        outline: 2px solid rgb(var(--or-300));
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
 
-  /* Grain très léger sur toute la page */
-  .grain::after { content: ""; position: fixed; inset: -50%; z-index: 60; pointer-events: none; opacity: .05;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    animation: grain 1.2s steps(6) infinite; }
-  @keyframes grain { 0%,100% { transform: translate(0,0); } 20% { transform: translate(-3%,2%); } 40% { transform: translate(2%,-3%); } 60% { transform: translate(-2%,-1%); } 80% { transform: translate(3%,3%); } }
+      /* Grain très léger sur toute la page */
+      .grain::after {
+        content: "";
+        position: fixed;
+        inset: -50%;
+        z-index: 60;
+        pointer-events: none;
+        opacity: 0.05;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        animation: grain 1.2s steps(6) infinite;
+      }
+      @keyframes grain {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        20% {
+          transform: translate(-3%, 2%);
+        }
+        40% {
+          transform: translate(2%, -3%);
+        }
+        60% {
+          transform: translate(-2%, -1%);
+        }
+        80% {
+          transform: translate(3%, 3%);
+        }
+      }
 
-  .gold-text { background: var(--gold); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 9s linear infinite; }
-  @keyframes shine { to { background-position: 200% center; } }
+      .gold-text {
+        background: var(--gold);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: shine 9s linear infinite;
+      }
+      @keyframes shine {
+        to {
+          background-position: 200% center;
+        }
+      }
 
-  /* Halos lumineux */
-  .glow { position: absolute; border-radius: 9999px; filter: blur(90px); pointer-events: none; opacity: .55; animation: drift 18s ease-in-out infinite alternate; }
-  @keyframes drift { to { transform: translate3d(6%, -8%, 0) scale(1.12); } }
+      /* Halos lumineux */
+      .glow {
+        position: absolute;
+        border-radius: 9999px;
+        filter: blur(90px);
+        pointer-events: none;
+        opacity: 0.55;
+        animation: drift 18s ease-in-out infinite alternate;
+      }
+      @keyframes drift {
+        to {
+          transform: translate3d(6%, -8%, 0) scale(1.12);
+        }
+      }
 
-  /* Intro : monogramme puis rideau */
-  #intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: rgb(var(--nuit)); animation: introOut 1.1s 2.1s var(--ease) forwards; }
-  #intro .mono { font-family: "Great Vibes", cursive; font-size: clamp(4rem, 14vw, 7rem); opacity: 0; animation: monoIn 1.2s .2s var(--ease) forwards; }
-  #intro .bar { position: absolute; left: 50%; bottom: 22%; width: 140px; height: 1px; transform: translateX(-50%); background: rgb(var(--or-300) / .15); overflow: hidden; }
-  #intro .bar::after { content: ""; position: absolute; inset: 0; background: var(--gold); transform: scaleX(0); transform-origin: left; animation: load 1.7s .2s var(--ease) forwards; }
-  @keyframes monoIn { from { opacity: 0; letter-spacing: .3em; filter: blur(8px); } to { opacity: 1; letter-spacing: 0; filter: blur(0); } }
-  @keyframes load { to { transform: scaleX(1); } }
-  @keyframes introOut { to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
-  #intro { clip-path: inset(0 0 0 0); }
+      /* Intro : monogramme puis rideau */
+      #intro {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: grid;
+        place-items: center;
+        background: rgb(var(--nuit));
+        animation: introOut 1.1s 2.1s var(--ease) forwards;
+      }
+      #intro .mono {
+        font-family: "Great Vibes", cursive;
+        font-size: clamp(4rem, 14vw, 7rem);
+        opacity: 0;
+        animation: monoIn 1.2s 0.2s var(--ease) forwards;
+      }
+      #intro .bar {
+        position: absolute;
+        left: 50%;
+        bottom: 22%;
+        width: 140px;
+        height: 1px;
+        transform: translateX(-50%);
+        background: rgb(var(--or-300) / 0.15);
+        overflow: hidden;
+      }
+      #intro .bar::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--gold);
+        transform: scaleX(0);
+        transform-origin: left;
+        animation: load 1.7s 0.2s var(--ease) forwards;
+      }
+      @keyframes monoIn {
+        from {
+          opacity: 0;
+          letter-spacing: 0.3em;
+          filter: blur(8px);
+        }
+        to {
+          opacity: 1;
+          letter-spacing: 0;
+          filter: blur(0);
+        }
+      }
+      @keyframes load {
+        to {
+          transform: scaleX(1);
+        }
+      }
+      @keyframes introOut {
+        to {
+          clip-path: inset(0 0 100% 0);
+          visibility: hidden;
+        }
+      }
+      #intro {
+        clip-path: inset(0 0 0 0);
+      }
 
-  /* Titre : lettre par lettre */
-  .line { display: block; overflow: hidden; padding-bottom: .08em; }
-  .char { display: inline-block; transform: translateY(115%) rotate(6deg); opacity: 0; animation: charUp 1.3s var(--ease) forwards; }
-  @keyframes charUp { to { transform: none; opacity: 1; } }
-  .fade-in { opacity: 0; transform: translateY(24px); animation: fadeIn 1.4s var(--ease) forwards; }
-  @keyframes fadeIn { to { opacity: 1; transform: none; } }
+      /* Titre : lettre par lettre */
+      .line {
+        display: block;
+        overflow: hidden;
+        padding-bottom: 0.08em;
+      }
+      .char {
+        display: inline-block;
+        transform: translateY(115%) rotate(6deg);
+        opacity: 0;
+        animation: charUp 1.3s var(--ease) forwards;
+      }
+      @keyframes charUp {
+        to {
+          transform: none;
+          opacity: 1;
+        }
+      }
+      .fade-in {
+        opacity: 0;
+        transform: translateY(24px);
+        animation: fadeIn 1.4s var(--ease) forwards;
+      }
+      @keyframes fadeIn {
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
 
-  /* Apparition au défilement */
-  .reveal { opacity: 0; transform: translateY(48px); transition: opacity 1.1s var(--ease), transform 1.3s var(--ease); }
-  .reveal.left { transform: translateX(-56px); }
-  .reveal.right { transform: translateX(56px); }
-  .reveal.zoom { transform: scale(.94); }
-  .reveal.in { opacity: 1; transform: none; }
-  .clip { clip-path: inset(100% 0 0 0); transition: clip-path 1.6s var(--ease); }
-  .clip.in { clip-path: inset(0 0 0 0); }
-  .clip img { transform: scale(1.25); transition: transform 2.2s var(--ease); }
-  .clip.in img { transform: scale(1); }
+      /* Apparition au défilement */
+      .reveal {
+        opacity: 0;
+        transform: translateY(48px);
+        transition:
+          opacity 1.1s var(--ease),
+          transform 1.3s var(--ease);
+      }
+      .reveal.left {
+        transform: translateX(-56px);
+      }
+      .reveal.right {
+        transform: translateX(56px);
+      }
+      .reveal.zoom {
+        transform: scale(0.94);
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+      .clip {
+        clip-path: inset(100% 0 0 0);
+        transition: clip-path 1.6s var(--ease);
+      }
+      .clip.in {
+        clip-path: inset(0 0 0 0);
+      }
+      .clip img {
+        transform: scale(1.25);
+        transition: transform 2.2s var(--ease);
+      }
+      .clip.in img {
+        transform: scale(1);
+      }
 
-  /* Parallaxe : la position est mise à jour en JS (variable --py) */
-  [data-speed] { transform: translate3d(0, var(--py, 0px), 0); will-change: transform; }
+      /* Parallaxe : la position est mise à jour en JS (variable --py) */
+      [data-speed] {
+        transform: translate3d(0, var(--py, 0px), 0);
+        will-change: transform;
+      }
 
-  /* Liens : soulignement animé de gauche à droite */
-  .ulink { position: relative; }
-  .ulink::after { content: ""; position: absolute; left: 0; bottom: -4px; width: 100%; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .6s var(--ease); }
-  .ulink:hover::after, .ulink.active::after { transform: scaleX(1); transform-origin: left; }
+      /* Liens : soulignement animé de gauche à droite */
+      .ulink {
+        position: relative;
+      }
+      .ulink::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -4px;
+        width: 100%;
+        height: 1px;
+        background: currentColor;
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 0.6s var(--ease);
+      }
+      .ulink:hover::after,
+      .ulink.active::after {
+        transform: scaleX(1);
+        transform-origin: left;
+      }
 
-  /* Boutons : reflet qui traverse */
-  .btn-shine { position: relative; overflow: hidden; isolation: isolate; }
-  .btn-shine::before { content: ""; position: absolute; inset: 0; z-index: -1; transform: translateX(-120%) skewX(-20deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); transition: transform .9s var(--ease); }
-  .btn-shine:hover::before { transform: translateX(120%) skewX(-20deg); }
-  .btn-fill { position: relative; overflow: hidden; isolation: isolate; }
-  .btn-fill::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(var(--or-300)); transform: scaleY(0); transform-origin: bottom; transition: transform .6s var(--ease); }
-  .btn-fill:hover::before { transform: scaleY(1); }
-  .btn-fill:hover { color: rgb(var(--nuit)); }
+      /* Boutons : reflet qui traverse */
+      .btn-shine {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+      }
+      .btn-shine::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        transform: translateX(-120%) skewX(-20deg);
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.45),
+          transparent
+        );
+        transition: transform 0.9s var(--ease);
+      }
+      .btn-shine:hover::before {
+        transform: translateX(120%) skewX(-20deg);
+      }
+      .btn-fill {
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+      }
+      .btn-fill::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: rgb(var(--or-300));
+        transform: scaleY(0);
+        transform-origin: bottom;
+        transition: transform 0.6s var(--ease);
+      }
+      .btn-fill:hover::before {
+        transform: scaleY(1);
+      }
+      .btn-fill:hover {
+        color: rgb(var(--nuit));
+      }
 
-  /* Cartes : halo qui suit la souris + légère inclinaison 3D */
-  .spot { position: relative; isolation: isolate; transform-style: preserve-3d; transition: transform .7s var(--ease), border-color .5s ease, box-shadow .7s var(--ease); }
-  .spot::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; opacity: 0; transition: opacity .5s ease;
-    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--or-300) / .16), transparent 45%); }
-  .spot:hover::before { opacity: 1; }
-  .spot:hover { border-color: rgb(var(--or-300) / .35); box-shadow: 0 30px 80px -30px rgb(var(--or-500) / .35); }
+      /* Cartes : halo qui suit la souris + légère inclinaison 3D */
+      .spot {
+        position: relative;
+        isolation: isolate;
+        transform-style: preserve-3d;
+        transition:
+          transform 0.7s var(--ease),
+          border-color 0.5s ease,
+          box-shadow 0.7s var(--ease);
+      }
+      .spot::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+        background: radial-gradient(
+          420px circle at var(--mx, 50%) var(--my, 50%),
+          rgb(var(--or-300) / 0.16),
+          transparent 45%
+        );
+      }
+      .spot:hover::before {
+        opacity: 1;
+      }
+      .spot:hover {
+        border-color: rgb(var(--or-300) / 0.35);
+        box-shadow: 0 30px 80px -30px rgb(var(--or-500) / 0.35);
+      }
 
-  /* Bandeau défilant */
-  .marquee { display: flex; width: max-content; animation: marquee 38s linear infinite; }
-  .marquee:hover { animation-play-state: paused; }
-  @keyframes marquee { to { transform: translateX(-50%); } }
+      /* Bandeau défilant */
+      .marquee {
+        display: flex;
+        width: max-content;
+        animation: marquee 38s linear infinite;
+      }
+      .marquee:hover {
+        animation-play-state: paused;
+      }
+      @keyframes marquee {
+        to {
+          transform: translateX(-50%);
+        }
+      }
 
-  /* Trajet de vol en forme de cœur */
-  .flight-reveal { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 4.6s 2.6s linear forwards; }
-  @keyframes draw { to { stroke-dashoffset: 0; } }
-  .plane { opacity: 0; animation: appear .2s 2.6s forwards; }
-  .pin { opacity: 0; animation: appear 1s 7s forwards; }
-  @keyframes appear { to { opacity: 1; } }
+      /* Trajet de vol en forme de cœur */
+      .flight-reveal {
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        animation: draw 4.6s 2.6s linear forwards;
+      }
+      @keyframes draw {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+      .plane {
+        opacity: 0;
+        animation: appear 0.2s 2.6s forwards;
+      }
+      .pin {
+        opacity: 0;
+        animation: appear 1s 7s forwards;
+      }
+      @keyframes appear {
+        to {
+          opacity: 1;
+        }
+      }
 
-  .scroll-cue span { animation: cue 2.2s var(--ease) infinite; }
-  @keyframes cue { 0% { transform: translateY(-100%); } 60%,100% { transform: translateY(220%); } }
+      .scroll-cue span {
+        animation: cue 2.2s var(--ease) infinite;
+      }
+      @keyframes cue {
+        0% {
+          transform: translateY(-100%);
+        }
+        60%,
+        100% {
+          transform: translateY(220%);
+        }
+      }
 
-  .map-dark { filter: invert(92%) hue-rotate(160deg) saturate(.55) brightness(.92) contrast(.95); }
-  .swatch { transition: flex-grow .7s var(--ease); flex-grow: 1; }
-  .swatch:hover { flex-grow: 3.2; }
+      .map-dark {
+        filter: invert(92%) hue-rotate(160deg) saturate(0.55) brightness(0.92)
+          contrast(0.95);
+      }
+      .swatch {
+        transition: flex-grow 0.7s var(--ease);
+        flex-grow: 1;
+      }
+      .swatch:hover {
+        flex-grow: 3.2;
+      }
 
-  .field { width: 100%; border-radius: 14px; border: 1px solid rgb(var(--ivoire) / .14); background: rgb(var(--ivoire) / .04); padding: .85rem 1rem; font-size: .9rem; color: rgb(var(--ivoire)); transition: border-color .4s ease, background .4s ease, box-shadow .4s ease; }
-  .field::placeholder { color: rgb(var(--ivoire) / .35); }
-  .field:hover { border-color: rgb(var(--or-300) / .35); }
-  .field:focus { outline: none; border-color: rgb(var(--or-300)); background: rgb(var(--ivoire) / .07); box-shadow: 0 0 0 4px rgb(var(--or-300) / .12); }
-  select.field option { background: rgb(var(--nuit-800)); color: rgb(var(--ivoire)); }
+      .field {
+        width: 100%;
+        border-radius: 14px;
+        border: 1px solid rgb(var(--ivoire) / 0.14);
+        background: rgb(var(--ivoire) / 0.04);
+        padding: 0.85rem 1rem;
+        font-size: 0.9rem;
+        color: rgb(var(--ivoire));
+        transition:
+          border-color 0.4s ease,
+          background 0.4s ease,
+          box-shadow 0.4s ease;
+      }
+      .field::placeholder {
+        color: rgb(var(--ivoire) / 0.35);
+      }
+      .field:hover {
+        border-color: rgb(var(--or-300) / 0.35);
+      }
+      .field:focus {
+        outline: none;
+        border-color: rgb(var(--or-300));
+        background: rgb(var(--ivoire) / 0.07);
+        box-shadow: 0 0 0 4px rgb(var(--or-300) / 0.12);
+      }
+      select.field option {
+        background: rgb(var(--nuit-800));
+        color: rgb(var(--ivoire));
+      }
 
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
-    .char, .fade-in, .plane, .pin { opacity: 1; transform: none; }
-    .flight-reveal { stroke-dashoffset: 0; }
-    .reveal { opacity: 1; transform: none; }
-    .clip { clip-path: none; } .clip img { transform: none; }
-    [data-speed] { transform: none !important; }
-    #intro { display: none; }
-    .marquee { animation: none; }
-  }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-delay: 0s !important;
+          transition-duration: 0.01ms !important;
+        }
+        .char,
+        .fade-in,
+        .plane,
+        .pin {
+          opacity: 1;
+          transform: none;
+        }
+        .flight-reveal {
+          stroke-dashoffset: 0;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+        .clip {
+          clip-path: none;
+        }
+        .clip img {
+          transform: none;
+        }
+        [data-speed] {
+          transform: none !important;
+        }
+        #intro {
+          display: none;
+        }
+        .marquee {
+          animation: none;
+        }
+      }
 
-  /* Impression : uniquement le billet */
-  @media print {
-    body * { visibility: hidden; }
-    #ticket-print, #ticket-print * { visibility: visible; }
-    #ticket-print { position: absolute; left: 0; top: 0; width: 100%; height: auto; max-width: 100%; box-shadow: none !important; }
-    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    @page { size: landscape; margin: 10mm; }
-    #intro, .grain::after { display: none; }
-  }
-</style>
-<link rel="stylesheet" href="/tw.css?v=4">
-</head>
+      /* Impression : uniquement le billet */
+      @media print {
+        body * {
+          visibility: hidden;
+        }
+        #ticket-print,
+        #ticket-print * {
+          visibility: visible;
+        }
+        #ticket-print {
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 100%;
+          height: auto;
+          max-width: 100%;
+          box-shadow: none !important;
+        }
+        * {
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+        @page {
+          size: landscape;
+          margin: 10mm;
+        }
+        #intro,
+        .grain::after {
+          display: none;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="/tw.css?v=4" />
+  </head>
 
-<body class="grain">
-<div id="intro" aria-hidden="true">
-  <span class="mono gold-text">A & D</span>
-  <span class="bar"></span>
-</div>
-<div id="root"></div>
+  <body class="grain">
+    <div id="intro" aria-hidden="true">
+      <span class="mono gold-text">A & D</span>
+      <span class="bar"></span>
+    </div>
+    <div id="root"></div>
 
-<script>
-/* =====================================================================
+    <script>
+      /* =====================================================================
    CONFIGURATION — tout ce que vous pouvez vouloir modifier est ici
    ===================================================================== */
-const CONFIG = {
-  siteUrl: '',                                   // ex. 'https://annie-daniel.vercel.app' (sinon l'adresse courante est utilisée dans le QR code)
-  eventDate: '2026-12-12T12:00:00+01:00',        // début de la bénédiction (heure du Cameroun)
-  families: 'Jean Njimongna, Mfonzie Salomon, Ndam Alexandre, Yeyap Ndam Théodore, Tchiengue, Dimi, Manga',
-  photo: '/couple.webp',            // 900 px ; '/couple-600.webp' pour les mobiles, '/couple.jpg' en secours
-  places: [
-    {
-      key: 'benediction', label: 'Bénédiction', time: '12h00',
-      name: 'Plein Évangile — Assemblée de Kondengui',
-      address: 'Kondengui, Yaoundé',
-      query: 'Assemblée Plein Evangile Kondengui Yaoundé Cameroun'   // ← vérifiez que le repère Google Maps tombe au bon endroit
-    },
-    {
-      key: 'soiree', label: 'Soirée dansante', time: '20h00',
-      name: 'El Pathenco',
-      address: 'Entre la Prison Centrale de Kondengui et la Mobile Kondengui',
-      query: 'El Pathenco Kondengui Yaoundé Cameroun'                // ← idem
-    }
-  ]
-};
+      const CONFIG = {
+        siteUrl: "", // ex. 'https://annie-daniel.vercel.app' (sinon l'adresse courante est utilisée dans le QR code)
+        eventDate: "2026-12-12T12:00:00+01:00", // début de la bénédiction (heure du Cameroun)
+        families:
+          "Jean Njimongna, Mfonzie Salomon, Ndam Alexandre, Yeyap Ndam Théodore, Tchiengue, Dimi, Manga",
+        photo: "/couple.webp", // 900 px ; '/couple-600.webp' pour les mobiles, '/couple.jpg' en secours
+        places: [
+          {
+            key: "benediction",
+            label: "Bénédiction",
+            time: "12h00",
+            name: "Plein Évangile — Assemblée de Kondengui",
+            address: "Kondengui, Yaoundé",
+            query: "Assemblée Plein Evangile Kondengui Yaoundé Cameroun", // ← vérifiez que le repère Google Maps tombe au bon endroit
+          },
+          {
+            key: "soiree",
+            label: "Soirée dansante",
+            time: "20h00",
+            name: "El Pathenco",
+            address:
+              "Entre la Prison Centrale de Kondengui et la Mobile Kondengui",
+            query: "El Pathenco Kondengui Yaoundé Cameroun", // ← idem
+          },
+        ],
+      };
 
-const STORY_INTRO = `Il y a des amours qui naissent dans un souffle, et d’autres qui mettent du temps à trouver leur nom. La nôtre appartient à la seconde sorte.`;
+      const STORY_INTRO = `Il y a des amours qui naissent dans un souffle, et d’autres qui mettent du temps à trouver leur nom. La nôtre appartient à la seconde sorte.`;
 
-const STORY = [
-  { icon: '😂', date: 'Au commencement', title: 'Deux caractères bien trempés',
-    text: `Elle n’a pas commencé par un coup de foudre, mais par deux personnes qui, à leurs débuts, avaient surtout le don de se chercher et de s’énerver mutuellement.` },
-  { icon: '🤝', date: 'Avec le temps', title: 'De la « haine » à l’amitié',
-    text: `Doucement, notre « relation de haine » est devenue celle d’un grand frère et d’une petite sœur, avant de laisser place à une belle amitié. Avec le recul, nous comprenons que Dieu préparait déjà quelque chose de bien plus beau que ce que nous pouvions imaginer.` },
-  { icon: '💌', date: '21 octobre 2021, 00h25', title: 'L’aveu',
-    text: `Il a pris son courage à deux mains et m’a avoué ses sentiments.` },
-  { icon: '🥰', date: '25 octobre 2021', title: 'Le premier « Je t’aime »',
-    text: `Quatre jours plus tard, jour de son anniversaire, je lui ai dit pour la première fois : « Je t’aime. » Il m’a alors dit que c’était son plus beau cadeau et son plus beau jour. Nos premiers mois furent magiques : j’ai découvert un homme doux, attentionné, présent et profondément amoureux.` },
-  { icon: '⛪', date: 'Le même soir', title: 'La promesse de « l’hôtel »',
-    text: `Ce soir-là, il m’avait aussi fait une promesse : le jour de mon anniversaire, le 12 décembre, il m’emmènerait « à l’hôtel »… c’est-à-dire à l’église. Une promesse qu’il avait depuis longtemps oubliée, jusqu’à ce que je m’en souvienne récemment.` },
-  { icon: '✈️', date: '4 septembre 2023', title: 'La distance',
-    text: `Il est parti s’installer en France. La séparation fut difficile. Mais nous avons appris à aimer autrement : à travers les messages, les appels et les appels vidéo qui pouvaient parfois durer jusqu’à 17 heures ! Nous n’avons jamais passé une journée sans nous appeler. Avec le temps, nous avons compris que certaines distances ne peuvent pas empêcher ce que Dieu a décidé de construire.` },
-  { icon: '🎁', date: '4 août 2024', title: 'Les familles se rencontrent',
-    text: `Une nouvelle étape a été franchie lorsque sa famille est venue pour la prestation et pour prendre la liste de la dot.` },
-  { icon: '💍', date: '21 décembre 2024', title: 'Le « Oui » à la mairie',
-    text: `En septembre, il m’a annoncé qu’il reviendrait au Cameroun en décembre et que nous irions à la mairie. Ce que je ne savais pas encore, c’est que cette annonce cachait une belle surprise. Et le 21 décembre 2024, après toutes ces années, les rires, les larmes, l’amitié, l’amour et la distance, nous nous sommes dit OUI à la mairie.` },
-  { icon: '🙏🏽', date: '12 décembre 2026', title: 'Notre alliance',
-    text: `Aujourd’hui, une ancienne promesse prend vie. Le 12 décembre 2026, jour de mon anniversaire, nous nous retrouverons à l’église pour célébrer notre mariage religieux et remettre notre foyer entre les mains de Dieu. Il avait promis de m’emmener à « l’hôtel »… Cinq ans plus tard, il tient enfin sa promesse.` }
-];
+      const STORY = [
+        {
+          icon: "😂",
+          date: "Au commencement",
+          title: "Deux caractères bien trempés",
+          text: `Elle n’a pas commencé par un coup de foudre, mais par deux personnes qui, à leurs débuts, avaient surtout le don de se chercher et de s’énerver mutuellement.`,
+        },
+        {
+          icon: "🤝",
+          date: "Avec le temps",
+          title: "De la « haine » à l’amitié",
+          text: `Doucement, notre « relation de haine » est devenue celle d’un grand frère et d’une petite sœur, avant de laisser place à une belle amitié. Avec le recul, nous comprenons que Dieu préparait déjà quelque chose de bien plus beau que ce que nous pouvions imaginer.`,
+        },
+        {
+          icon: "💌",
+          date: "21 octobre 2021, 00h25",
+          title: "L’aveu",
+          text: `Il a pris son courage à deux mains et m’a avoué ses sentiments.`,
+        },
+        {
+          icon: "🥰",
+          date: "25 octobre 2021",
+          title: "Le premier « Je t’aime »",
+          text: `Quatre jours plus tard, jour de son anniversaire, je lui ai dit pour la première fois : « Je t’aime. » Il m’a alors dit que c’était son plus beau cadeau et son plus beau jour. Nos premiers mois furent magiques : j’ai découvert un homme doux, attentionné, présent et profondément amoureux.`,
+        },
+        {
+          icon: "⛪",
+          date: "Le même soir",
+          title: "La promesse de « l’autel »",
+          text: `Ce soir-là, il m’avait aussi fait une promesse : le jour de mon anniversaire, le 12 décembre, il m’emmènerait « à l’autel »… c’est-à-dire à l’église. Une promesse qu’il avait depuis longtemps oubliée, jusqu’à ce que je m’en souvienne récemment.`,
+        },
+        {
+          icon: "✈️",
+          date: "4 septembre 2023",
+          title: "La distance",
+          text: `Il est parti s’installer en France. La séparation fut difficile. Mais nous avons appris à aimer autrement : à travers les messages, les appels et les appels vidéo qui pouvaient parfois durer jusqu’à 17 heures ! Nous n’avons jamais passé une journée sans nous appeler. Avec le temps, nous avons compris que certaines distances ne peuvent pas empêcher ce que Dieu a décidé de construire.`,
+        },
+        {
+          icon: "🎁",
+          date: "4 août 2024",
+          title: "Les familles se rencontrent",
+          text: `Une nouvelle étape a été franchie lorsque sa famille est venue pour la prestation et pour prendre la liste de la dot.`,
+        },
+        {
+          icon: "💍",
+          date: "21 décembre 2024",
+          title: "Le « Oui » à la mairie",
+          text: `En septembre, il m’a annoncé qu’il reviendrait au Cameroun en décembre et que nous irions à la mairie. Ce que je ne savais pas encore, c’est que cette annonce cachait une belle surprise. Et le 21 décembre 2024, après toutes ces années, les rires, les larmes, l’amitié, l’amour et la distance, nous nous sommes dit OUI à la mairie.`,
+        },
+        {
+          icon: "🙏🏽",
+          date: "12 décembre 2026",
+          title: "Notre alliance",
+          text: `Aujourd’hui, une ancienne promesse prend vie. Le 12 décembre 2026, jour de mon anniversaire, nous nous retrouverons à l’église pour célébrer notre mariage religieux et remettre notre foyer entre les mains de Dieu. Il avait promis de m’emmener à « l’autel »… Cinq ans plus tard, il tient enfin sa promesse.`,
+        },
+      ];
 
-/* Nos mots : extraits de notre histoire (section « Ils l’ont dit ») */
-const WORDS = [
-  { quote: 'Il m’a alors dit que c’était son plus beau cadeau et son plus beau jour.', who: 'Annie', when: '25 octobre 2021 — le premier « Je t’aime »' },
-  { quote: 'Nous n’avons jamais passé une journée sans nous appeler.', who: 'Annie', when: '2023 — les années de distance' },
-  { quote: 'Certaines distances ne peuvent pas empêcher ce que Dieu a décidé de construire.', who: 'Annie & Daniel', when: 'Entre Yaoundé et la France' },
-  { quote: 'Les cordons à trois brins ne se rompent pas facilement.', who: 'Ecclésiaste 4:12', when: 'Le verset de notre alliance' },
-  { quote: 'Il avait promis de m’emmener à « l’hôtel »… Cinq ans plus tard, il tient enfin sa promesse.', who: 'Annie', when: '12 décembre 2026' }
-];
+      /* Nos mots : extraits de notre histoire (section « Ils l’ont dit ») */
+      const WORDS = [
+        {
+          quote:
+            "Il m’a alors dit que c’était son plus beau cadeau et son plus beau jour.",
+          who: "Annie",
+          when: "25 octobre 2021 — le premier « Je t’aime »",
+        },
+        {
+          quote: "Nous n’avons jamais passé une journée sans nous appeler.",
+          who: "Annie",
+          when: "2023 — les années de distance",
+        },
+        {
+          quote:
+            "Certaines distances ne peuvent pas empêcher ce que Dieu a décidé de construire.",
+          who: "Annie & Daniel",
+          when: "Entre Yaoundé et la France",
+        },
+        {
+          quote: "Les cordons à trois brins ne se rompent pas facilement.",
+          who: "Ecclésiaste 4:12",
+          when: "Le verset de notre alliance",
+        },
+        {
+          quote:
+            "Il avait promis de m’emmener à « l’autel »… Cinq ans plus tard, il tient enfin sa promesse.",
+          who: "Annie",
+          when: "12 décembre 2026",
+        },
+      ];
 
-const NUMBERS = [
-  { n: 5, suffix: ' ans', label: 'entre la promesse de « l’hôtel » et l’église' },
-  { n: 17, suffix: ' h', label: 'notre plus long appel vidéo' },
-  { n: 0, suffix: '', label: 'jour sans nous appeler, malgré la distance' },
-  { n: 2, suffix: ' Oui', label: 'à la mairie en 2024, devant Dieu en 2026' }
-];
+      const NUMBERS = [
+        {
+          n: 5,
+          suffix: " ans",
+          label: "entre la promesse de « l’autel » et l’église",
+        },
+        { n: 17, suffix: " h", label: "notre plus long appel vidéo" },
+        {
+          n: 0,
+          suffix: "",
+          label: "jour sans nous appeler, malgré la distance",
+        },
+        {
+          n: 2,
+          suffix: " Oui",
+          label: "à la mairie en 2024, devant Dieu en 2026",
+        },
+      ];
 
-/* =====================================================================
+      /* =====================================================================
    OUTILS
    ===================================================================== */
-const { useState, useEffect, useRef, useMemo, Fragment } = React;
-const html = htm.bind(React.createElement);
+      const { useState, useEffect, useRef, useMemo, Fragment } = React;
+      const html = htm.bind(React.createElement);
 
-const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const FINE = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-const baseUrl = () => CONFIG.siteUrl || (location.origin && location.origin !== 'null' ? location.origin : '');
-const fmtDate = (iso, opts) => new Date(iso).toLocaleDateString('fr-FR', { timeZone: 'Africa/Douala', ...opts });
-const EVENT_LONG = (() => { const t = fmtDate(CONFIG.eventDate, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); return t.charAt(0).toUpperCase() + t.slice(1); })();
+      const REDUCED = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      const FINE = window.matchMedia(
+        "(hover: hover) and (pointer: fine)",
+      ).matches;
+      const baseUrl = () =>
+        CONFIG.siteUrl ||
+        (location.origin && location.origin !== "null" ? location.origin : "");
+      const fmtDate = (iso, opts) =>
+        new Date(iso).toLocaleDateString("fr-FR", {
+          timeZone: "Africa/Douala",
+          ...opts,
+        });
+      const EVENT_LONG = (() => {
+        const t = fmtDate(CONFIG.eventDate, {
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        });
+        return t.charAt(0).toUpperCase() + t.slice(1);
+      })();
 
-const btnPrimary = 'btn-shine inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-or-500 via-or-300 to-or-500 bg-[length:200%_auto] px-8 py-3.5 text-sm font-semibold tracking-wide text-nuit shadow-[0_10px_40px_-10px_rgba(232,203,143,.6)] transition-all duration-500 hover:bg-right hover:-translate-y-0.5 hover:shadow-[0_18px_50px_-12px_rgba(232,203,143,.75)] active:scale-[.98] disabled:opacity-60 disabled:cursor-wait';
-const btnGhost = 'btn-fill inline-flex items-center justify-center gap-2 rounded-full border border-or-300/50 px-7 py-3.5 text-sm font-medium tracking-wide text-ivoire transition-colors duration-500 active:scale-[.98] disabled:opacity-50';
-// Photo en WebP (léger) ; repli en JPEG pour les très vieux navigateurs
-const PHOTO_SET = '/couple-600.webp 600w, /couple.webp 900w';
-const jpgFallback = (e) => { const i = e.currentTarget; i.onerror = null; i.removeAttribute('srcset'); i.src = '/couple.jpg'; };
-const kicker = 'text-[11px] font-medium uppercase tracking-[0.35em] text-or-300/80';
+      const btnPrimary =
+        "btn-shine inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-or-500 via-or-300 to-or-500 bg-[length:200%_auto] px-8 py-3.5 text-sm font-semibold tracking-wide text-nuit shadow-[0_10px_40px_-10px_rgba(232,203,143,.6)] transition-all duration-500 hover:bg-right hover:-translate-y-0.5 hover:shadow-[0_18px_50px_-12px_rgba(232,203,143,.75)] active:scale-[.98] disabled:opacity-60 disabled:cursor-wait";
+      const btnGhost =
+        "btn-fill inline-flex items-center justify-center gap-2 rounded-full border border-or-300/50 px-7 py-3.5 text-sm font-medium tracking-wide text-ivoire transition-colors duration-500 active:scale-[.98] disabled:opacity-50";
+      // Photo en WebP (léger) ; repli en JPEG pour les très vieux navigateurs
+      const PHOTO_SET = "/couple-600.webp 600w, /couple.webp 900w";
+      const jpgFallback = (e) => {
+        const i = e.currentTarget;
+        i.onerror = null;
+        i.removeAttribute("srcset");
+        i.src = "/couple.jpg";
+      };
+      const kicker =
+        "text-[11px] font-medium uppercase tracking-[0.35em] text-or-300/80";
 
-/* --- API : recherche d'un billet par son code --- */
-async function apiCall(path, opts) {
-  const res = await fetch(path, { headers: { 'Content-Type': 'application/json' }, ...opts });
-  if (!(res.headers.get('content-type') || '').includes('application/json')) throw new Error('NO_API');
-  const data = await res.json();
-  if (!res.ok) { const e = new Error(data.error || 'Une erreur est survenue.'); e.status = res.status; e.apiCode = data.code; throw e; }
-  return data;
-}
+      /* --- API : recherche d'un billet par son code --- */
+      async function apiCall(path, opts) {
+        const res = await fetch(path, {
+          headers: { "Content-Type": "application/json" },
+          ...opts,
+        });
+        if (
+          !(res.headers.get("content-type") || "").includes("application/json")
+        )
+          throw new Error("NO_API");
+        const data = await res.json();
+        if (!res.ok) {
+          const e = new Error(data.error || "Une erreur est survenue.");
+          e.status = res.status;
+          e.apiCode = data.code;
+          throw e;
+        }
+        return data;
+      }
 
-const CODE_RE = /AD-[A-Z0-9]{6}/;
-async function findInvitation(q) {
-  try {
-    const d = await apiCall('/api/rsvp?q=' + encodeURIComponent(q.trim()));
-    return d.guest;
-  } catch (e) {
-    if (e.status === 404 && e.apiCode === 'NOT_FOUND') return null;
-    if (e.message === 'NO_API' || e instanceof TypeError) throw new Error('Connexion impossible pour le moment. Vérifiez votre réseau et réessayez.');
-    throw e;
-  }
-}
+      const CODE_RE = /AD-[A-Z0-9]{6}/;
+      async function findInvitation(q) {
+        try {
+          const d = await apiCall(
+            "/api/rsvp?q=" + encodeURIComponent(q.trim()),
+          );
+          return d.guest;
+        } catch (e) {
+          if (e.status === 404 && e.apiCode === "NOT_FOUND") return null;
+          if (e.message === "NO_API" || e instanceof TypeError)
+            throw new Error(
+              "Connexion impossible pour le moment. Vérifiez votre réseau et réessayez.",
+            );
+          throw e;
+        }
+      }
 
-// Réponse de l'invité : 'oui' (je confirme) ou 'non' (je me désiste)
-async function sendAnswer(code, presence) {
-  try {
-    const d = await apiCall('/api/rsvp', { method: 'POST', body: JSON.stringify({ code, presence }) });
-    return d.guest;
-  } catch (e) {
-    if (e.message === 'NO_API' || e instanceof TypeError) throw new Error('Connexion impossible pour le moment. Vérifiez votre réseau et réessayez.');
-    throw e;
-  }
-}
+      // Réponse de l'invité : 'oui' (je confirme) ou 'non' (je me désiste)
+      async function sendAnswer(code, presence) {
+        try {
+          const d = await apiCall("/api/rsvp", {
+            method: "POST",
+            body: JSON.stringify({ code, presence }),
+          });
+          return d.guest;
+        } catch (e) {
+          if (e.message === "NO_API" || e instanceof TypeError)
+            throw new Error(
+              "Connexion impossible pour le moment. Vérifiez votre réseau et réessayez.",
+            );
+          throw e;
+        }
+      }
 
-/* --- Hooks --- */
-function useCountdown(target) {
-  const [now, setNow] = useState(Date.now());
-  useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, []);
-  const diff = Math.max(0, new Date(target).getTime() - now);
-  return { d: Math.floor(diff / 864e5), h: Math.floor(diff / 36e5) % 24, m: Math.floor(diff / 6e4) % 60, s: Math.floor(diff / 1e3) % 60, done: diff === 0 };
-}
+      /* --- Hooks --- */
+      function useCountdown(target) {
+        const [now, setNow] = useState(Date.now());
+        useEffect(() => {
+          const t = setInterval(() => setNow(Date.now()), 1000);
+          return () => clearInterval(t);
+        }, []);
+        const diff = Math.max(0, new Date(target).getTime() - now);
+        return {
+          d: Math.floor(diff / 864e5),
+          h: Math.floor(diff / 36e5) % 24,
+          m: Math.floor(diff / 6e4) % 60,
+          s: Math.floor(diff / 1e3) % 60,
+          done: diff === 0,
+        };
+      }
 
-function useQr(code, stored, size = 600) {
-  const [url, setUrl] = useState(stored || '');
-  useEffect(() => {
-    if (stored) { setUrl(stored); return; }
-    let off = false;
-    QRCode.toDataURL(`${baseUrl()}/?code=${encodeURIComponent(code)}`, {
-      width: size, margin: 2, errorCorrectionLevel: 'M', color: { dark: '#0a3024', light: '#ffffff' }
-    }).then((u) => { if (!off) setUrl(u); }).catch(() => {});
-    return () => { off = true; };
-  }, [code, stored]);
-  return url;
-}
+      function useQr(code, stored, size = 600) {
+        const [url, setUrl] = useState(stored || "");
+        useEffect(() => {
+          if (stored) {
+            setUrl(stored);
+            return;
+          }
+          let off = false;
+          QRCode.toDataURL(`${baseUrl()}/?code=${encodeURIComponent(code)}`, {
+            width: size,
+            margin: 2,
+            errorCorrectionLevel: "M",
+            color: { dark: "#0a3024", light: "#ffffff" },
+          })
+            .then((u) => {
+              if (!off) setUrl(u);
+            })
+            .catch(() => {});
+          return () => {
+            off = true;
+          };
+        }, [code, stored]);
+        return url;
+      }
 
-function useInView(opts = { threshold: 0.18, rootMargin: '0px 0px -8% 0px' }) {
-  const ref = useRef(null);
-  const [on, setOn] = useState(REDUCED);
-  useEffect(() => {
-    const el = ref.current; if (!el || on) return;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setOn(true); io.disconnect(); } }, opts);
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return [ref, on];
-}
+      function useInView(
+        opts = { threshold: 0.18, rootMargin: "0px 0px -8% 0px" },
+      ) {
+        const ref = useRef(null);
+        const [on, setOn] = useState(REDUCED);
+        useEffect(() => {
+          const el = ref.current;
+          if (!el || on) return;
+          const io = new IntersectionObserver(([e]) => {
+            if (e.isIntersecting) {
+              setOn(true);
+              io.disconnect();
+            }
+          }, opts);
+          io.observe(el);
+          return () => io.disconnect();
+        }, []);
+        return [ref, on];
+      }
 
-/* Parallaxe : tous les éléments [data-speed] bougent selon leur position dans l'écran */
-function useParallax() {
-  useEffect(() => {
-    if (REDUCED) return;
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const vh = window.innerHeight;
-      document.querySelectorAll('[data-speed]').forEach((el) => {
-        const r = (el.parentElement || el).getBoundingClientRect();
-        if (r.bottom < -200 || r.top > vh + 200) return;
-        const delta = (r.top + r.height / 2 - vh / 2) * parseFloat(el.dataset.speed);
-        el.style.setProperty('--py', delta.toFixed(1) + 'px');
-      });
-    };
-    const req = () => { if (!raf) raf = requestAnimationFrame(update); };
-    update();
-    window.addEventListener('scroll', req, { passive: true });
-    window.addEventListener('resize', req);
-    return () => { window.removeEventListener('scroll', req); window.removeEventListener('resize', req); cancelAnimationFrame(raf); };
-  }, []);
-}
+      /* Parallaxe : tous les éléments [data-speed] bougent selon leur position dans l'écran */
+      function useParallax() {
+        useEffect(() => {
+          if (REDUCED) return;
+          let raf = 0;
+          const update = () => {
+            raf = 0;
+            const vh = window.innerHeight;
+            document.querySelectorAll("[data-speed]").forEach((el) => {
+              const r = (el.parentElement || el).getBoundingClientRect();
+              if (r.bottom < -200 || r.top > vh + 200) return;
+              const delta =
+                (r.top + r.height / 2 - vh / 2) * parseFloat(el.dataset.speed);
+              el.style.setProperty("--py", delta.toFixed(1) + "px");
+            });
+          };
+          const req = () => {
+            if (!raf) raf = requestAnimationFrame(update);
+          };
+          update();
+          window.addEventListener("scroll", req, { passive: true });
+          window.addEventListener("resize", req);
+          return () => {
+            window.removeEventListener("scroll", req);
+            window.removeEventListener("resize", req);
+            cancelAnimationFrame(raf);
+          };
+        }, []);
+      }
 
-/* Halo qui suit la souris + inclinaison 3D légère (souris uniquement) */
-const spotMove = (tilt = 4) => (e) => {
-  if (!FINE) return;
-  const el = e.currentTarget, r = el.getBoundingClientRect();
-  const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-  el.style.setProperty('--mx', x * 100 + '%'); el.style.setProperty('--my', y * 100 + '%');
-  if (tilt && !REDUCED) el.style.transform = `perspective(1000px) rotateX(${(0.5 - y) * tilt}deg) rotateY(${(x - 0.5) * tilt}deg) translateY(-4px)`;
-};
-const spotLeave = (e) => { e.currentTarget.style.transform = ''; };
+      /* Halo qui suit la souris + inclinaison 3D légère (souris uniquement) */
+      const spotMove =
+        (tilt = 4) =>
+        (e) => {
+          if (!FINE) return;
+          const el = e.currentTarget,
+            r = el.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width,
+            y = (e.clientY - r.top) / r.height;
+          el.style.setProperty("--mx", x * 100 + "%");
+          el.style.setProperty("--my", y * 100 + "%");
+          if (tilt && !REDUCED)
+            el.style.transform = `perspective(1000px) rotateX(${(0.5 - y) * tilt}deg) rotateY(${(x - 0.5) * tilt}deg) translateY(-4px)`;
+        };
+      const spotLeave = (e) => {
+        e.currentTarget.style.transform = "";
+      };
 
-function Reveal({ as = 'div', dir = '', delay = 0, className = '', children, ...rest }) {
-  const [ref, on] = useInView();
-  return html`<${as} ref=${ref} style=${{ transitionDelay: delay + 'ms' }} className=${`reveal ${dir} ${on ? 'in' : ''} ${className}`} ...${rest}>${children}<//>`;
-}
+      function Reveal({
+        as = "div",
+        dir = "",
+        delay = 0,
+        className = "",
+        children,
+        ...rest
+      }) {
+        const [ref, on] = useInView();
+        return html`<${as}
+          ref=${ref}
+          style=${{ transitionDelay: delay + "ms" }}
+          className=${`reveal ${dir} ${on ? "in" : ""} ${className}`}
+          ...${rest}
+          >${children}<//
+        >`;
+      }
 
-function Counter({ to, suffix }) {
-  const [ref, on] = useInView({ threshold: 0.6 });
-  const [v, setV] = useState(REDUCED ? to : 0);
-  useEffect(() => {
-    if (!on || REDUCED) return;
-    const t0 = performance.now(), dur = 1600;
-    let raf;
-    const step = (t) => { const p = Math.min(1, (t - t0) / dur); setV(Math.round(to * (1 - Math.pow(1 - p, 4)))); if (p < 1) raf = requestAnimationFrame(step); };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [on]);
-  return html`<span ref=${ref} className="[font-variant-numeric:lining-nums_tabular-nums]">${v}${suffix}</span>`;
-}
+      function Counter({ to, suffix }) {
+        const [ref, on] = useInView({ threshold: 0.6 });
+        const [v, setV] = useState(REDUCED ? to : 0);
+        useEffect(() => {
+          if (!on || REDUCED) return;
+          const t0 = performance.now(),
+            dur = 1600;
+          let raf;
+          const step = (t) => {
+            const p = Math.min(1, (t - t0) / dur);
+            setV(Math.round(to * (1 - Math.pow(1 - p, 4))));
+            if (p < 1) raf = requestAnimationFrame(step);
+          };
+          raf = requestAnimationFrame(step);
+          return () => cancelAnimationFrame(raf);
+        }, [on]);
+        return html`<span
+          ref=${ref}
+          className="[font-variant-numeric:lining-nums_tabular-nums]"
+          >${v}${suffix}</span
+        >`;
+      }
 
-const dl = (url, name) => window.downloadUrl(url, name);
+      const dl = (url, name) => window.downloadUrl(url, name);
 
-function SectionTitle({ kick, title, children, center = true }) {
-  return html`
-    <${Reveal} className=${center ? 'mx-auto max-w-4xl text-center' : 'max-w-4xl'}>
-      <p className=${kicker}>${kick}</p>
-      <h2 className="mt-5 font-display text-5xl font-light leading-[1.02] text-ivoire sm:text-6xl md:text-7xl">${title}</h2>
-      ${children && html`<div className="mt-6 text-[15px] leading-relaxed text-ivoire/60">${children}</div>`}
-    <//>`;
-}
+      function SectionTitle({ kick, title, children, center = true }) {
+        return html` <${Reveal}
+          className=${center ? "mx-auto max-w-4xl text-center" : "max-w-4xl"}
+        >
+          <p className=${kicker}>${kick}</p>
+          <h2
+            className="mt-5 font-display text-5xl font-light leading-[1.02] text-ivoire sm:text-6xl md:text-7xl"
+          >
+            ${title}
+          </h2>
+          ${children &&
+          html`<div className="mt-6 text-[15px] leading-relaxed text-ivoire/60">
+            ${children}
+          </div>`}
+        <//>`;
+      }
 
-/* =====================================================================
+      /* =====================================================================
    COMPOSANTS
    ===================================================================== */
-/* Mode clair / sombre : classe « light » sur <html>, choix mémorisé dans le navigateur */
-function useTheme() {
-  const [light, setLight] = useState(() => document.documentElement.classList.contains('light'));
-  const toggle = () => {
-    const next = !light;
-    document.documentElement.classList.toggle('light', next);
-    document.querySelector('meta[name=theme-color]').content = next ? '#FBF7EF' : '#03110C';
-    try { localStorage.setItem('ad-theme', next ? 'light' : 'dark'); } catch (e) {}
-    setLight(next);
-  };
-  return [light, toggle];
-}
+      /* Mode clair / sombre : classe « light » sur <html>, choix mémorisé dans le navigateur */
+      function useTheme() {
+        const [light, setLight] = useState(() =>
+          document.documentElement.classList.contains("light"),
+        );
+        const toggle = () => {
+          const next = !light;
+          document.documentElement.classList.toggle("light", next);
+          document.querySelector("meta[name=theme-color]").content = next
+            ? "#FBF7EF"
+            : "#03110C";
+          try {
+            localStorage.setItem("ad-theme", next ? "light" : "dark");
+          } catch (e) {}
+          setLight(next);
+        };
+        return [light, toggle];
+      }
 
-function ThemeToggle({ className = '' }) {
-  const [light, toggle] = useTheme();
-  const label = light ? 'Passer en mode sombre' : 'Passer en mode clair';
-  return html`
-    <button onClick=${toggle} aria-label=${label} title=${label}
-      className=${'flex h-10 w-10 items-center justify-center rounded-full text-ivoire/75 transition hover:bg-ivoire/10 hover:text-ivoire ' + className}>
-      <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        ${light
-          ? html`<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />`
-          : html`<${Fragment}><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /><//>`}
-      </svg>
-    </button>`;
-}
+      function ThemeToggle({ className = "" }) {
+        const [light, toggle] = useTheme();
+        const label = light ? "Passer en mode sombre" : "Passer en mode clair";
+        return html` <button
+          onClick=${toggle}
+          aria-label=${label}
+          title=${label}
+          className=${"flex h-10 w-10 items-center justify-center rounded-full text-ivoire/75 transition hover:bg-ivoire/10 hover:text-ivoire " +
+          className}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            className="h-[18px] w-[18px]"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            ${light
+              ? html`<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />`
+              : html`<${Fragment}
+                  ><circle cx="12" cy="12" r="4" /><path
+                    d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+                /><//>`}
+          </svg>
+        </button>`;
+      }
 
-function Nav() {
-  const [sc, setSc] = useState(false);
-  const [open, setOpen] = useState(false);
-  const [active, setActive] = useState('');
-  const links = [['programme', 'Programme'], ['histoire', 'Notre histoire'], ['mots', 'Nos mots'], ['lieux', 'Lieux']];
-  useEffect(() => {
-    const f = () => setSc(window.scrollY > 40); f();
-    window.addEventListener('scroll', f, { passive: true });
-    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)), { rootMargin: '-45% 0px -50% 0px' });
-    ['accueil', ...links.map(([id]) => id), 'rsvp'].forEach((id) => { const el = document.getElementById(id); el && io.observe(el); });
-    return () => { window.removeEventListener('scroll', f); io.disconnect(); };
-  }, []);
-  useEffect(() => { document.body.classList.toggle('locked', open); }, [open]);
+      function Nav() {
+        const [sc, setSc] = useState(false);
+        const [open, setOpen] = useState(false);
+        const [active, setActive] = useState("");
+        const links = [
+          ["programme", "Programme"],
+          ["histoire", "Notre histoire"],
+          ["mots", "Nos mots"],
+          ["lieux", "Lieux"],
+        ];
+        useEffect(() => {
+          const f = () => setSc(window.scrollY > 40);
+          f();
+          window.addEventListener("scroll", f, { passive: true });
+          const io = new IntersectionObserver(
+            (es) =>
+              es.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+            { rootMargin: "-45% 0px -50% 0px" },
+          );
+          ["accueil", ...links.map(([id]) => id), "rsvp"].forEach((id) => {
+            const el = document.getElementById(id);
+            el && io.observe(el);
+          });
+          return () => {
+            window.removeEventListener("scroll", f);
+            io.disconnect();
+          };
+        }, []);
+        useEffect(() => {
+          document.body.classList.toggle("locked", open);
+        }, [open]);
 
-  return html`
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
-      <nav className=${`mx-auto flex h-14 max-w-6xl items-center justify-between rounded-full border px-5 transition-all duration-700 sm:h-16 sm:px-7 ${sc || open ? 'border-ivoire/10 bg-nuit/55 shadow-[0_10px_40px_-15px_rgba(0,0,0,.6)] backdrop-blur-xl' : 'border-transparent bg-transparent'}`}>
-        <a href="#accueil" className="font-script text-3xl leading-none text-or-200 transition-colors hover:text-ivoire">A & D</a>
-        <ul className="hidden items-center gap-9 text-[13px] tracking-wide text-ivoire/75 md:flex">
-          ${links.map(([id, l]) => html`<li key=${id}><a href=${'#' + id} className=${`ulink transition-colors hover:text-ivoire ${active === id ? 'active text-ivoire' : ''}`}>${l}</a></li>`)}
-        </ul>
-        <div className="hidden items-center gap-5 md:flex">
-          <${ThemeToggle} className="-mx-2" />
-          <a href="/admin" className="ulink text-[13px] tracking-wide text-ivoire/60 transition-colors hover:text-ivoire">Administration</a>
-          <a href="#rsvp" className="btn-shine inline-flex rounded-full bg-or-300 px-5 py-2 text-[13px] font-semibold text-nuit transition hover:bg-or-200">Mon invitation</a>
-        </div>
-        <div className="flex items-center gap-1 md:hidden">
-        <${ThemeToggle} />
-        <button className="relative h-10 w-10" aria-label="Menu" aria-expanded=${open} onClick=${() => setOpen(!open)}>
-          <span className=${`absolute left-2 right-2 h-px bg-ivoire transition-all duration-500 ${open ? 'top-1/2 rotate-45' : 'top-[15px]'}`}></span>
-          <span className=${`absolute left-2 right-2 h-px bg-ivoire transition-all duration-500 ${open ? 'top-1/2 -rotate-45' : 'top-[24px]'}`}></span>
-        </button>
-        </div>
-      </nav>
-      <div className=${`fixed inset-0 -z-10 flex flex-col justify-center bg-nuit/95 px-8 backdrop-blur-xl transition-all duration-700 md:hidden ${open ? 'visible opacity-100' : 'invisible opacity-0'}`}>
-        <ul className="space-y-3">
-          ${[...links, ['rsvp', 'Mon invitation']].map(([id, l], i) => html`
-            <li key=${id} className="overflow-hidden">
-              <a href=${'#' + id} onClick=${() => setOpen(false)}
-                className=${`block font-display text-5xl font-light text-ivoire transition-all duration-700 ${open ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'}`}
-                style=${{ transitionDelay: open ? 120 + i * 70 + 'ms' : '0ms' }}>${l}</a>
-            </li>`)}
-        </ul>
-        <a href="/admin" onClick=${() => setOpen(false)}
-          className=${`mt-10 inline-flex items-center gap-2 self-start rounded-full border border-ivoire/15 px-5 py-2.5 text-sm text-ivoire/70 transition-all duration-700 hover:text-ivoire ${open ? 'opacity-100' : 'opacity-0'}`}
-          style=${{ transitionDelay: open ? 120 + (links.length + 1) * 70 + 'ms' : '0ms' }}>Administration</a>
-        <p className="mt-10 text-sm text-ivoire/50">${EVENT_LONG} · Kondengui</p>
-      </div>
-    </header>`;
-}
+        return html` <header
+          className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4"
+        >
+          <nav
+            className=${`mx-auto flex h-14 max-w-6xl items-center justify-between rounded-full border px-5 transition-all duration-700 sm:h-16 sm:px-7 ${sc || open ? "border-ivoire/10 bg-nuit/55 shadow-[0_10px_40px_-15px_rgba(0,0,0,.6)] backdrop-blur-xl" : "border-transparent bg-transparent"}`}
+          >
+            <a
+              href="#accueil"
+              className="font-script text-3xl leading-none text-or-200 transition-colors hover:text-ivoire"
+              >A & D</a
+            >
+            <ul
+              className="hidden items-center gap-9 text-[13px] tracking-wide text-ivoire/75 md:flex"
+            >
+              ${links.map(
+                ([id, l]) =>
+                  html`<li key=${id}>
+                    <a
+                      href=${"#" + id}
+                      className=${`ulink transition-colors hover:text-ivoire ${active === id ? "active text-ivoire" : ""}`}
+                      >${l}</a
+                    >
+                  </li>`,
+              )}
+            </ul>
+            <div className="hidden items-center gap-5 md:flex">
+              <${ThemeToggle} className="-mx-2" />
+              <a
+                href="/admin"
+                className="ulink text-[13px] tracking-wide text-ivoire/60 transition-colors hover:text-ivoire"
+                >Administration</a
+              >
+              <a
+                href="#rsvp"
+                className="btn-shine inline-flex rounded-full bg-or-300 px-5 py-2 text-[13px] font-semibold text-nuit transition hover:bg-or-200"
+                >Mon invitation</a
+              >
+            </div>
+            <div className="flex items-center gap-1 md:hidden">
+              <${ThemeToggle} />
+              <button
+                className="relative h-10 w-10"
+                aria-label="Menu"
+                aria-expanded=${open}
+                onClick=${() => setOpen(!open)}
+              >
+                <span
+                  className=${`absolute left-2 right-2 h-px bg-ivoire transition-all duration-500 ${open ? "top-1/2 rotate-45" : "top-[15px]"}`}
+                ></span>
+                <span
+                  className=${`absolute left-2 right-2 h-px bg-ivoire transition-all duration-500 ${open ? "top-1/2 -rotate-45" : "top-[24px]"}`}
+                ></span>
+              </button>
+            </div>
+          </nav>
+          <div
+            className=${`fixed inset-0 -z-10 flex flex-col justify-center bg-nuit/95 px-8 backdrop-blur-xl transition-all duration-700 md:hidden ${open ? "visible opacity-100" : "invisible opacity-0"}`}
+          >
+            <ul className="space-y-3">
+              ${[...links, ["rsvp", "Mon invitation"]].map(
+                ([id, l], i) =>
+                  html` <li key=${id} className="overflow-hidden">
+                    <a
+                      href=${"#" + id}
+                      onClick=${() => setOpen(false)}
+                      className=${`block font-display text-5xl font-light text-ivoire transition-all duration-700 ${open ? "translate-y-0 opacity-100" : "translate-y-full opacity-0"}`}
+                      style=${{
+                        transitionDelay: open ? 120 + i * 70 + "ms" : "0ms",
+                      }}
+                      >${l}</a
+                    >
+                  </li>`,
+              )}
+            </ul>
+            <a
+              href="/admin"
+              onClick=${() => setOpen(false)}
+              className=${`mt-10 inline-flex items-center gap-2 self-start rounded-full border border-ivoire/15 px-5 py-2.5 text-sm text-ivoire/70 transition-all duration-700 hover:text-ivoire ${open ? "opacity-100" : "opacity-0"}`}
+              style=${{
+                transitionDelay: open
+                  ? 120 + (links.length + 1) * 70 + "ms"
+                  : "0ms",
+              }}
+              >Administration</a
+            >
+            <p className="mt-10 text-sm text-ivoire/50">
+              ${EVENT_LONG} · Kondengui
+            </p>
+          </div>
+        </header>`;
+      }
 
-/* Trajet de vol en cœur, repris de notre carton d'invitation */
-const FLIGHT_D = 'M10 238 C90 242 170 225 235 160 C290 105 275 35 225 35 C205 35 200 55 200 70 C200 55 195 35 175 35 C125 35 110 105 165 160 C215 215 300 235 385 215';
-const FLIGHT_SVG = `
+      /* Trajet de vol en cœur, repris de notre carton d'invitation */
+      const FLIGHT_D =
+        "M10 238 C90 242 170 225 235 160 C290 105 275 35 225 35 C205 35 200 55 200 70 C200 55 195 35 175 35 C125 35 110 105 165 160 C215 215 300 235 385 215";
+      const FLIGHT_SVG = `
 <svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:100%;height:auto;overflow:visible">
   <defs>
     <path id="flight" d="${FLIGHT_D}"/>
@@ -468,530 +1158,1260 @@ const FLIGHT_SVG = `
   </g>
 </svg>`;
 
-const START = 2.2; // secondes : fin de l'intro, début du hero
-function Chars({ text, delay, className = '' }) {
-  return html`<span className=${'line ' + className} aria-hidden="true">${[...text].map((c, i) => html`
-    <span key=${i} className="char" style=${{ animationDelay: (START + delay + i * 0.06).toFixed(2) + 's' }}>${c === ' ' ? ' ' : c}</span>`)}</span>`;
-}
+      const START = 2.2; // secondes : fin de l'intro, début du hero
+      function Chars({ text, delay, className = "" }) {
+        return html`<span className=${"line " + className} aria-hidden="true"
+          >${[...text].map(
+            (c, i) =>
+              html` <span
+                key=${i}
+                className="char"
+                style=${{
+                  animationDelay: (START + delay + i * 0.06).toFixed(2) + "s",
+                }}
+                >${c === " " ? " " : c}</span
+              >`,
+          )}</span
+        >`;
+      }
 
-function Hero() {
-  const t = useCountdown(CONFIG.eventDate);
-  const d2 = (n) => String(n).padStart(2, '0');
-  const at = (s) => ({ animationDelay: START + s + 's' });
-  return html`
-    <section id="accueil" className="relative flex min-h-[100svh] items-center overflow-hidden pb-24 pt-32 md:pt-28">
-      <div className="glow -left-40 top-10 h-[34rem] w-[34rem] bg-emeraude-700" aria-hidden="true"></div>
-      <div className="glow -right-32 bottom-0 h-[28rem] w-[28rem] bg-or-500/40" style=${{ animationDelay: '-6s' }} aria-hidden="true"></div>
+      function Hero() {
+        const t = useCountdown(CONFIG.eventDate);
+        const d2 = (n) => String(n).padStart(2, "0");
+        const at = (s) => ({ animationDelay: START + s + "s" });
+        return html` <section
+          id="accueil"
+          className="relative flex min-h-[100svh] items-center overflow-hidden pb-24 pt-32 md:pt-28"
+        >
+          <div
+            className="glow -left-40 top-10 h-[34rem] w-[34rem] bg-emeraude-700"
+            aria-hidden="true"
+          ></div>
+          <div
+            className="glow -right-32 bottom-0 h-[28rem] w-[28rem] bg-or-500/40"
+            style=${{ animationDelay: "-6s" }}
+            aria-hidden="true"
+          ></div>
 
-      <div className="absolute inset-0 md:hidden" aria-hidden="true">
-        <img src="/couple-600.webp" onError=${jpgFallback} alt="" className="h-full w-full object-cover object-[50%_20%] opacity-35" />
-        <div className="absolute inset-0 bg-gradient-to-b from-nuit/70 via-nuit/60 to-nuit"></div>
-      </div>
-
-      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-5 md:grid-cols-12 md:px-8">
-        <div className="relative z-10 md:col-span-7">
-          <p className="fade-in ${kicker}" style=${at(0)}>Mariage religieux · 12 · 12 · 2026</p>
-          <h1 className="mt-6 font-display font-light leading-[.88] text-ivoire" aria-label="Annie et Daniel">
-            <${Chars} text="Annie" delay=${0.1} className="text-[clamp(4.4rem,14vw,9.25rem)]" />
-            <span className="line pl-[12%] text-[clamp(3rem,9vw,6rem)]"><span className="char font-script gold-text" style=${at(0.45)}>&</span></span>
-            <${Chars} text="Daniel" delay=${0.55} className="pl-[6%] text-[clamp(4.4rem,14vw,9.25rem)] italic" />
-          </h1>
-          <p className="fade-in mt-8 max-w-md font-display text-2xl font-light italic leading-snug text-ivoire/85 sm:text-[1.7rem]" style=${at(1.2)}>
-            Il avait promis de l’emmener « à l’hôtel ». Cinq ans plus tard, il tient sa promesse.
-          </p>
-
-          <div className="fade-in mt-10 flex max-w-md items-end gap-6 sm:gap-8" style=${at(1.45)} role="timer" aria-label="Compte à rebours avant le mariage">
-            ${t.done
-              ? html`<p className="font-display text-3xl text-or-300">C’est le grand jour !</p>`
-              : [['jours', t.d], ['heures', t.h], ['min', t.m], ['sec', t.s]].map(([l, v], i) => html`
-                <div key=${l} className=${i ? 'border-l border-ivoire/10 pl-6 sm:pl-8' : ''}>
-                  <div className="font-display text-4xl font-light [font-variant-numeric:lining-nums_tabular-nums] text-or-200 sm:text-5xl">${l === 'jours' ? v : d2(v)}</div>
-                  <div className="mt-1 text-[10px] uppercase tracking-[0.3em] text-ivoire/45">${l}</div>
-                </div>`)}
+          <div className="absolute inset-0 md:hidden" aria-hidden="true">
+            <img
+              src="/couple-600.webp"
+              onError=${jpgFallback}
+              alt=""
+              className="h-full w-full object-cover object-[50%_20%] opacity-35"
+            />
+            <div
+              className="absolute inset-0 bg-gradient-to-b from-nuit/70 via-nuit/60 to-nuit"
+            ></div>
           </div>
 
-          <div className="fade-in mt-11 flex flex-col gap-3 sm:flex-row" style=${at(1.7)}>
-            <a href="#rsvp" className=${btnPrimary}>Retrouver mon billet</a>
-            <a href="#programme" className=${btnGhost}>Voir le programme</a>
-          </div>
-        </div>
+          <div
+            className="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-5 md:grid-cols-12 md:px-8"
+          >
+            <div className="relative z-10 md:col-span-7">
+              <p className="fade-in ${kicker}" style=${at(0)}>
+                Mariage religieux · 12 · 12 · 2026
+              </p>
+              <h1
+                className="mt-6 font-display font-light leading-[.88] text-ivoire"
+                aria-label="Annie et Daniel"
+              >
+                <${Chars}
+                  text="Annie"
+                  delay=${0.1}
+                  className="text-[clamp(4.4rem,14vw,9.25rem)]"
+                />
+                <span className="line pl-[12%] text-[clamp(3rem,9vw,6rem)]"
+                  ><span
+                    className="char font-script gold-text"
+                    style=${at(0.45)}
+                    >&</span
+                  ></span
+                >
+                <${Chars}
+                  text="Daniel"
+                  delay=${0.55}
+                  className="pl-[6%] text-[clamp(4.4rem,14vw,9.25rem)] italic"
+                />
+              </h1>
+              <p
+                className="fade-in mt-8 max-w-md font-display text-2xl font-light italic leading-snug text-ivoire/85 sm:text-[1.7rem]"
+                style=${at(1.2)}
+              >
+                Il avait promis de l’emmener « à l’autel ». Cinq ans plus tard,
+                il tient sa promesse.
+              </p>
 
-        <div className="relative hidden md:col-span-5 md:block">
-          <div className="fade-in relative mx-auto aspect-[3/4.3] w-full max-w-[380px]" style=${at(0.3)}>
-            <div className="absolute -inset-4 rounded-t-full border border-or-300/30" data-speed="-0.06"></div>
-            <div className="relative h-full overflow-hidden rounded-t-full shadow-[0_40px_120px_-30px_rgba(0,0,0,.8)]">
-              <img src=${CONFIG.photo} onError=${jpgFallback} alt="Annie et Daniel" className="absolute inset-x-0 -top-[10%] h-[120%] w-full object-cover object-[50%_15%]" data-speed="0.08" />
-              <div className="absolute inset-0 bg-gradient-to-t from-nuit/60 via-transparent to-transparent"></div>
-            </div>
-            <div className="absolute -bottom-8 -left-16 w-[150%] opacity-70" data-speed="-0.12" dangerouslySetInnerHTML=${{ __html: FLIGHT_SVG }}></div>
-          </div>
-        </div>
-      </div>
-
-      <a href="#programme" className="scroll-cue fade-in absolute bottom-7 left-1/2 hidden sm:flex -translate-x-1/2 flex-col items-center gap-3 text-[10px] uppercase tracking-[0.35em] text-ivoire/50" style=${at(2)}>
-        Défiler
-        <span className="relative block h-12 w-px overflow-hidden bg-ivoire/15"><span className="absolute inset-x-0 top-0 block h-1/2 bg-or-300"></span></span>
-      </a>
-    </section>`;
-}
-
-function Marquee() {
-  const items = ['12 · 12 · 2026', 'Kondengui, Yaoundé', 'Bénédiction 12h00', 'Soirée dansante 20h00', 'Annie & Daniel', 'Notre alliance'];
-  const row = [...items, ...items];
-  return html`
-    <div className="relative overflow-hidden border-y border-ivoire/10 bg-nuit-800 py-6" aria-hidden="true">
-      <div className="marquee">
-        ${[0, 1].map((k) => html`<div key=${k} className="flex shrink-0">
-          ${row.map((t, i) => html`<span key=${i} className="flex items-center whitespace-nowrap px-8 font-display text-3xl font-light italic text-ivoire/70 sm:text-4xl">
-            ${t}<span className="ml-16 text-xl not-italic text-or-400">✦</span></span>`)}
-        </div>`)}
-      </div>
-    </div>`;
-}
-
-function Card({ className = '', delay = 0, tilt = 4, children }) {
-  return html`
-    <${Reveal} delay=${delay} className=${'h-full ' + className}>
-      <div onMouseMove=${spotMove(tilt)} onMouseLeave=${spotLeave}
-        className="spot h-full overflow-hidden rounded-[28px] border border-ivoire/10 bg-gradient-to-b from-ivoire/[0.06] to-ivoire/[0.015] p-7 backdrop-blur-sm sm:p-9">
-        ${children}
-      </div>
-    <//>`;
-}
-
-function Programme() {
-  const [b, s] = CONFIG.places;
-  const colors = [['#0a3024', 'Vert émeraude profond'], ['#0f6650', 'Vert émeraude'], ['#E2672B', 'Orange brûlé'], ['#C0954D', 'Jaune or']];
-  const openPlace = (i) => () => window.dispatchEvent(new CustomEvent('open-place', { detail: i }));
-  return html`
-    <section id="programme" className="relative px-5 py-28 md:px-8 md:py-40">
-      <div className="mx-auto max-w-6xl">
-        <${SectionTitle} kick="Le grand jour" title=${html`Une journée, <em className="gold-text">deux temps forts</em>`}>
-          <p>Les familles ${CONFIG.families} et leurs enfants vous invitent au mariage d’Annie & Daniel.</p>
-        <//>
-
-        <div className="mt-20 grid auto-rows-[minmax(0,auto)] gap-5 md:grid-cols-6">
-          <${Card} className="md:col-span-4 md:row-span-2">
-            <div className="flex h-full min-h-[340px] flex-col justify-between">
-              <div className="flex items-start justify-between">
-                <p className=${kicker}>01 — ${b.label}</p>
-                <svg className="h-10 w-10 text-or-300/60" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1"><path d="M12 2v6M9 5h6M5 22V12l7-4 7 4v10M9 22v-5a3 3 0 0 1 6 0v5"/></svg>
+              <div
+                className="fade-in mt-10 flex max-w-md items-end gap-6 sm:gap-8"
+                style=${at(1.45)}
+                role="timer"
+                aria-label="Compte à rebours avant le mariage"
+              >
+                ${t.done
+                  ? html`<p className="font-display text-3xl text-or-300">
+                      C’est le grand jour !
+                    </p>`
+                  : [
+                      ["jours", t.d],
+                      ["heures", t.h],
+                      ["min", t.m],
+                      ["sec", t.s],
+                    ].map(
+                      ([l, v], i) =>
+                        html` <div
+                          key=${l}
+                          className=${i
+                            ? "border-l border-ivoire/10 pl-6 sm:pl-8"
+                            : ""}
+                        >
+                          <div
+                            className="font-display text-4xl font-light [font-variant-numeric:lining-nums_tabular-nums] text-or-200 sm:text-5xl"
+                          >
+                            ${l === "jours" ? v : d2(v)}
+                          </div>
+                          <div
+                            className="mt-1 text-[10px] uppercase tracking-[0.3em] text-ivoire/45"
+                          >
+                            ${l}
+                          </div>
+                        </div>`,
+                    )}
               </div>
-              <p className="mt-10 max-w-md font-display text-3xl font-light italic leading-snug text-ivoire/80 sm:text-4xl">Nous nous dirons « Oui » devant Dieu, et remettrons notre foyer entre Ses mains.</p>
-              <div>
-                <p className="font-display text-[clamp(5rem,13vw,9rem)] font-light leading-none text-ivoire">${b.time}</p>
-                <p className="mt-6 font-display text-3xl text-ivoire">${b.name}</p>
-                <p className="mt-2 text-sm text-ivoire/55">${b.address}</p>
-                <a href="#lieux" onClick=${openPlace(0)} className="ulink mt-8 inline-block text-sm text-or-300">Voir le plan →</a>
+
+              <div
+                className="fade-in mt-11 flex flex-col gap-3 sm:flex-row"
+                style=${at(1.7)}
+              >
+                <a href="#rsvp" className=${btnPrimary}>Retrouver mon billet</a>
+                <a href="#programme" className=${btnGhost}>Voir le programme</a>
               </div>
             </div>
-          <//>
 
-          <${Card} className="md:col-span-2" delay=${120}>
-            <p className=${kicker}>02 — ${s.label}</p>
-            <p className="mt-8 font-display text-7xl font-light leading-none text-brule-400">${s.time}</p>
-            <p className="mt-5 font-display text-2xl text-ivoire">${s.name}</p>
-            <p className="mt-2 text-sm text-ivoire/55">${s.address}</p>
-            <a href="#lieux" onClick=${openPlace(1)} className="ulink mt-6 inline-block text-sm text-or-300">Voir le plan →</a>
-          <//>
-
-          <${Card} className="md:col-span-2" delay=${200}>
-            <p className=${kicker}>Nos couleurs</p>
-            <div className="mt-8 flex h-28 gap-2">
-              ${colors.map(([c, n]) => html`
-                <div key=${c} className="swatch group relative overflow-hidden rounded-2xl ring-1 ring-ivoire/10" style=${{ background: c }} title=${n} aria-label=${n}>
-                  <span className="absolute bottom-2 left-3 whitespace-nowrap text-[11px] text-white opacity-0 transition-opacity duration-500 group-hover:opacity-100">${n}</span>
-                </div>`)}
+            <div className="relative hidden md:col-span-5 md:block">
+              <div
+                className="fade-in relative mx-auto aspect-[3/4.3] w-full max-w-[380px]"
+                style=${at(0.3)}
+              >
+                <div
+                  className="absolute -inset-4 rounded-t-full border border-or-300/30"
+                  data-speed="-0.06"
+                ></div>
+                <div
+                  className="relative h-full overflow-hidden rounded-t-full shadow-[0_40px_120px_-30px_rgba(0,0,0,.8)]"
+                >
+                  <img
+                    src=${CONFIG.photo}
+                    onError=${jpgFallback}
+                    alt="Annie et Daniel"
+                    className="absolute inset-x-0 -top-[10%] h-[120%] w-full object-cover object-[50%_15%]"
+                    data-speed="0.08"
+                  />
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-nuit/60 via-transparent to-transparent"
+                  ></div>
+                </div>
+                <div
+                  className="absolute -bottom-8 -left-16 w-[150%] opacity-70"
+                  data-speed="-0.12"
+                  dangerouslySetInnerHTML=${{ __html: FLIGHT_SVG }}
+                ></div>
+              </div>
             </div>
-            <p className="mt-5 text-sm text-ivoire/55">Une touche de ces couleurs dans votre tenue nous ferait très plaisir.</p>
-          <//>
+          </div>
 
-          <${Card} className="md:col-span-3" delay=${120}>
-            <p className=${kicker}>Les cadeaux</p>
-            <p className="mt-6 font-display text-3xl font-light leading-snug text-ivoire">Votre présence reste notre plus beau cadeau.</p>
-            <p className="mt-4 text-sm leading-relaxed text-ivoire/55">Si vous souhaitez nous gâter, nous préférons les cadeaux en espèces.</p>
-          <//>
+          <a
+            href="#programme"
+            className="scroll-cue fade-in absolute bottom-7 left-1/2 hidden sm:flex -translate-x-1/2 flex-col items-center gap-3 text-[10px] uppercase tracking-[0.35em] text-ivoire/50"
+            style=${at(2)}
+          >
+            Défiler
+            <span
+              className="relative block h-12 w-px overflow-hidden bg-ivoire/15"
+              ><span
+                className="absolute inset-x-0 top-0 block h-1/2 bg-or-300"
+              ></span
+            ></span>
+          </a>
+        </section>`;
+      }
 
-          <${Card} className="md:col-span-3" delay=${200}>
-            <p className=${kicker}>Le billet</p>
-            <p className="mt-6 font-display text-3xl font-light leading-snug text-ivoire">Un QR code, à présenter à l’entrée.</p>
-            <p className="mt-4 text-sm leading-relaxed text-ivoire/55">Votre « Wedding Pass » nominatif vous est envoyé personnellement. Saisissez son code ici pour le retrouver, avec votre table.</p>
-            <a href="#rsvp" className="ulink mt-6 inline-block text-sm text-or-300">Obtenir mon billet →</a>
-          <//>
-        </div>
-      </div>
-    </section>`;
-}
+      function Marquee() {
+        const items = [
+          "12 · 12 · 2026",
+          "Kondengui, Yaoundé",
+          "Bénédiction 12h00",
+          "Soirée dansante 20h00",
+          "Annie & Daniel",
+          "Notre alliance",
+        ];
+        const row = [...items, ...items];
+        return html` <div
+          className="relative overflow-hidden border-y border-ivoire/10 bg-nuit-800 py-6"
+          aria-hidden="true"
+        >
+          <div className="marquee">
+            ${[0, 1].map(
+              (k) =>
+                html`<div key=${k} className="flex shrink-0">
+                  ${row.map(
+                    (t, i) =>
+                      html`<span
+                        key=${i}
+                        className="flex items-center whitespace-nowrap px-8 font-display text-3xl font-light italic text-ivoire/70 sm:text-4xl"
+                      >
+                        ${t}<span
+                          className="ml-16 text-xl not-italic text-or-400"
+                          >✦</span
+                        ></span
+                      >`,
+                  )}
+                </div>`,
+            )}
+          </div>
+        </div>`;
+      }
 
-function Timeline() {
-  const ref = useRef(null);
-  const [p, setP] = useState(0);
-  useEffect(() => {
-    const f = () => {
-      const el = ref.current; if (!el) return;
-      const r = el.getBoundingClientRect();
-      setP(Math.min(1, Math.max(0, (window.innerHeight * 0.6 - r.top) / r.height)));
-    };
-    f();
-    window.addEventListener('scroll', f, { passive: true });
-    window.addEventListener('resize', f);
-    return () => { window.removeEventListener('scroll', f); window.removeEventListener('resize', f); };
-  }, []);
-  const [imgRef, imgOn] = useInView({ threshold: 0.25 });
+      function Card({ className = "", delay = 0, tilt = 4, children }) {
+        return html` <${Reveal}
+          delay=${delay}
+          className=${"h-full " + className}
+        >
+          <div
+            onMouseMove=${spotMove(tilt)}
+            onMouseLeave=${spotLeave}
+            className="spot h-full overflow-hidden rounded-[28px] border border-ivoire/10 bg-gradient-to-b from-ivoire/[0.06] to-ivoire/[0.015] p-7 backdrop-blur-sm sm:p-9"
+          >
+            ${children}
+          </div>
+        <//>`;
+      }
 
-  return html`
-    <section id="histoire" className="relative overflow-hidden bg-nuit-800 px-5 py-28 md:px-8 md:py-40">
-      <div className="glow -right-40 top-40 h-[30rem] w-[30rem] bg-emeraude-800" aria-hidden="true"></div>
-      <div className="relative mx-auto max-w-6xl">
-        <${SectionTitle} kick="Racontée par Annie" title=${html`Notre histoire <em className="gold-text">d’amour</em>`} />
-        <${Reveal} className="mx-auto mt-10 max-w-2xl text-center">
-          <p className="font-display text-2xl font-light italic leading-relaxed text-ivoire/80 sm:text-3xl">${STORY_INTRO}</p>
-        <//>
+      function Programme() {
+        const [b, s] = CONFIG.places;
+        const colors = [
+          ["#0a3024", "Vert émeraude profond"],
+          ["#0f6650", "Vert émeraude"],
+          ["#E2672B", "Orange brûlé"],
+          ["#C0954D", "Jaune or"],
+        ];
+        const openPlace = (i) => () =>
+          window.dispatchEvent(new CustomEvent("open-place", { detail: i }));
+        return html` <section
+          id="programme"
+          className="relative px-5 py-28 md:px-8 md:py-40"
+        >
+          <div className="mx-auto max-w-6xl">
+            <${SectionTitle}
+              kick="Le grand jour"
+              title=${html`Une journée,
+                <em className="gold-text">deux temps forts</em>`}
+            >
+              <p>
+                Les familles ${CONFIG.families} et leurs enfants vous invitent
+                au mariage d’Annie & Daniel.
+              </p>
+            <//>
 
-        <div ref=${ref} className="relative mx-auto mt-24 max-w-5xl">
-          <div className="absolute bottom-0 left-5 top-0 w-px -translate-x-1/2 bg-ivoire/10 md:left-1/2"></div>
-          <div className="absolute left-5 top-0 w-px -translate-x-1/2 bg-gradient-to-b from-or-300 via-or-400 to-brule-500 shadow-[0_0_12px_rgba(232,203,143,.6)] md:left-1/2" style=${{ height: (p * 100) + '%' }}></div>
-
-          ${STORY.map((s, i) => html`
-            <div key=${i} className="relative mb-16 pl-16 last:mb-0 md:grid md:grid-cols-2 md:gap-24 md:pl-0">
-              <span className=${`absolute left-5 top-3 z-10 flex h-11 w-11 -translate-x-1/2 items-center justify-center rounded-full border text-lg transition-all duration-700 md:left-1/2 ${p * STORY.length > i + 0.2 ? 'border-or-300 bg-nuit shadow-[0_0_24px_rgba(232,203,143,.45)]' : 'border-ivoire/15 bg-nuit-800'}`} aria-hidden="true">${s.icon}</span>
-              <${Reveal} dir=${i % 2 === 0 ? 'left' : 'right'} className=${i % 2 === 0 ? 'md:col-start-1 md:text-right' : 'md:col-start-2'}>
-                <div onMouseMove=${spotMove(0)} className="spot rounded-3xl border border-ivoire/10 bg-ivoire/[0.03] p-7">
-                  <p className="text-xs font-medium uppercase tracking-[0.25em] text-brule-400">${s.date}</p>
-                  <h3 className="mt-3 font-display text-3xl font-normal text-ivoire">${s.title}</h3>
-                  <p className="mt-4 text-[15px] leading-relaxed text-ivoire/60">${s.text}</p>
+            <div
+              className="mt-20 grid auto-rows-[minmax(0,auto)] gap-5 md:grid-cols-6"
+            >
+              <${Card} className="md:col-span-4 md:row-span-2">
+                <div
+                  className="flex h-full min-h-[340px] flex-col justify-between"
+                >
+                  <div className="flex items-start justify-between">
+                    <p className=${kicker}>01 — ${b.label}</p>
+                    <svg
+                      className="h-10 w-10 text-or-300/60"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1"
+                    >
+                      <path
+                        d="M12 2v6M9 5h6M5 22V12l7-4 7 4v10M9 22v-5a3 3 0 0 1 6 0v5"
+                      />
+                    </svg>
+                  </div>
+                  <p
+                    className="mt-10 max-w-md font-display text-3xl font-light italic leading-snug text-ivoire/80 sm:text-4xl"
+                  >
+                    Nous nous dirons « Oui » devant Dieu, et remettrons notre
+                    foyer entre Ses mains.
+                  </p>
+                  <div>
+                    <p
+                      className="font-display text-[clamp(5rem,13vw,9rem)] font-light leading-none text-ivoire"
+                    >
+                      ${b.time}
+                    </p>
+                    <p className="mt-6 font-display text-3xl text-ivoire">
+                      ${b.name}
+                    </p>
+                    <p className="mt-2 text-sm text-ivoire/55">${b.address}</p>
+                    <a
+                      href="#lieux"
+                      onClick=${openPlace(0)}
+                      className="ulink mt-8 inline-block text-sm text-or-300"
+                      >Voir le plan →</a
+                    >
+                  </div>
                 </div>
               <//>
-            </div>`)}
-        </div>
 
-        <div className="mt-32 grid items-center gap-12 md:grid-cols-12">
-          <div ref=${imgRef} className="md:col-span-5">${/* on observe ce conteneur : l'élément masqué par clip-path n'est jamais vu comme visible */''}
-            <div className=${`clip relative overflow-hidden rounded-[32px] ${imgOn ? 'in' : ''}`}>
-              <div className="relative aspect-[4/5] overflow-hidden">
-                <div className="absolute inset-x-0 -top-[12%] h-[124%]" data-speed="0.1"><img src=${CONFIG.photo} srcSet=${PHOTO_SET} sizes="(min-width: 768px) 42vw, 92vw" onError=${jpgFallback} alt="Annie et Daniel, main dans la main" loading="lazy" decoding="async" className="h-full w-full object-cover object-[50%_45%]" /></div>
+              <${Card} className="md:col-span-2" delay=${120}>
+                <p className=${kicker}>02 — ${s.label}</p>
+                <p
+                  className="mt-8 font-display text-7xl font-light leading-none text-brule-400"
+                >
+                  ${s.time}
+                </p>
+                <p className="mt-5 font-display text-2xl text-ivoire">
+                  ${s.name}
+                </p>
+                <p className="mt-2 text-sm text-ivoire/55">${s.address}</p>
+                <a
+                  href="#lieux"
+                  onClick=${openPlace(1)}
+                  className="ulink mt-6 inline-block text-sm text-or-300"
+                  >Voir le plan →</a
+                >
+              <//>
+
+              <${Card} className="md:col-span-2" delay=${200}>
+                <p className=${kicker}>Nos couleurs</p>
+                <div className="mt-8 flex h-28 gap-2">
+                  ${colors.map(
+                    ([c, n]) =>
+                      html` <div
+                        key=${c}
+                        className="swatch group relative overflow-hidden rounded-2xl ring-1 ring-ivoire/10"
+                        style=${{ background: c }}
+                        title=${n}
+                        aria-label=${n}
+                      >
+                        <span
+                          className="absolute bottom-2 left-3 whitespace-nowrap text-[11px] text-white opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                          >${n}</span
+                        >
+                      </div>`,
+                  )}
+                </div>
+                <p className="mt-5 text-sm text-ivoire/55">
+                  Une touche de ces couleurs dans votre tenue nous ferait très
+                  plaisir.
+                </p>
+              <//>
+
+              <${Card} className="md:col-span-3" delay=${120}>
+                <p className=${kicker}>Les cadeaux</p>
+                <p
+                  className="mt-6 font-display text-3xl font-light leading-snug text-ivoire"
+                >
+                  Votre présence reste notre plus beau cadeau.
+                </p>
+                <p className="mt-4 text-sm leading-relaxed text-ivoire/55">
+                  Si vous souhaitez nous gâter, nous préférons les cadeaux en
+                  espèces.
+                </p>
+              <//>
+
+              <${Card} className="md:col-span-3" delay=${200}>
+                <p className=${kicker}>Le billet</p>
+                <p
+                  className="mt-6 font-display text-3xl font-light leading-snug text-ivoire"
+                >
+                  Un QR code, à présenter à l’entrée.
+                </p>
+                <p className="mt-4 text-sm leading-relaxed text-ivoire/55">
+                  Votre « Wedding Pass » nominatif vous est envoyé
+                  personnellement. Saisissez son code ici pour le retrouver,
+                  avec votre table.
+                </p>
+                <a
+                  href="#rsvp"
+                  className="ulink mt-6 inline-block text-sm text-or-300"
+                  >Obtenir mon billet →</a
+                >
+              <//>
+            </div>
+          </div>
+        </section>`;
+      }
+
+      function Timeline() {
+        const ref = useRef(null);
+        const [p, setP] = useState(0);
+        useEffect(() => {
+          const f = () => {
+            const el = ref.current;
+            if (!el) return;
+            const r = el.getBoundingClientRect();
+            setP(
+              Math.min(
+                1,
+                Math.max(0, (window.innerHeight * 0.6 - r.top) / r.height),
+              ),
+            );
+          };
+          f();
+          window.addEventListener("scroll", f, { passive: true });
+          window.addEventListener("resize", f);
+          return () => {
+            window.removeEventListener("scroll", f);
+            window.removeEventListener("resize", f);
+          };
+        }, []);
+        const [imgRef, imgOn] = useInView({ threshold: 0.25 });
+
+        return html` <section
+          id="histoire"
+          className="relative overflow-hidden bg-nuit-800 px-5 py-28 md:px-8 md:py-40"
+        >
+          <div
+            className="glow -right-40 top-40 h-[30rem] w-[30rem] bg-emeraude-800"
+            aria-hidden="true"
+          ></div>
+          <div className="relative mx-auto max-w-6xl">
+            <${SectionTitle}
+              kick="Racontée par Annie"
+              title=${html`Notre histoire
+                <em className="gold-text">d’amour</em>`}
+            />
+            <${Reveal} className="mx-auto mt-10 max-w-2xl text-center">
+              <p
+                className="font-display text-2xl font-light italic leading-relaxed text-ivoire/80 sm:text-3xl"
+              >
+                ${STORY_INTRO}
+              </p>
+            <//>
+
+            <div ref=${ref} className="relative mx-auto mt-24 max-w-5xl">
+              <div
+                className="absolute bottom-0 left-5 top-0 w-px -translate-x-1/2 bg-ivoire/10 md:left-1/2"
+              ></div>
+              <div
+                className="absolute left-5 top-0 w-px -translate-x-1/2 bg-gradient-to-b from-or-300 via-or-400 to-brule-500 shadow-[0_0_12px_rgba(232,203,143,.6)] md:left-1/2"
+                style=${{ height: p * 100 + "%" }}
+              ></div>
+
+              ${STORY.map(
+                (s, i) =>
+                  html` <div
+                    key=${i}
+                    className="relative mb-16 pl-16 last:mb-0 md:grid md:grid-cols-2 md:gap-24 md:pl-0"
+                  >
+                    <span
+                      className=${`absolute left-5 top-3 z-10 flex h-11 w-11 -translate-x-1/2 items-center justify-center rounded-full border text-lg transition-all duration-700 md:left-1/2 ${p * STORY.length > i + 0.2 ? "border-or-300 bg-nuit shadow-[0_0_24px_rgba(232,203,143,.45)]" : "border-ivoire/15 bg-nuit-800"}`}
+                      aria-hidden="true"
+                      >${s.icon}</span
+                    >
+                    <${Reveal}
+                      dir=${i % 2 === 0 ? "left" : "right"}
+                      className=${i % 2 === 0
+                        ? "md:col-start-1 md:text-right"
+                        : "md:col-start-2"}
+                    >
+                      <div
+                        onMouseMove=${spotMove(0)}
+                        className="spot rounded-3xl border border-ivoire/10 bg-ivoire/[0.03] p-7"
+                      >
+                        <p
+                          className="text-xs font-medium uppercase tracking-[0.25em] text-brule-400"
+                        >
+                          ${s.date}
+                        </p>
+                        <h3
+                          className="mt-3 font-display text-3xl font-normal text-ivoire"
+                        >
+                          ${s.title}
+                        </h3>
+                        <p
+                          className="mt-4 text-[15px] leading-relaxed text-ivoire/60"
+                        >
+                          ${s.text}
+                        </p>
+                      </div>
+                    <//>
+                  </div>`,
+              )}
+            </div>
+
+            <div className="mt-32 grid items-center gap-12 md:grid-cols-12">
+              <div ref=${imgRef} className="md:col-span-5">
+                ${
+                  /* on observe ce conteneur : l'élément masqué par clip-path n'est jamais vu comme visible */ ""
+                }
+                <div
+                  className=${`clip relative overflow-hidden rounded-[32px] ${imgOn ? "in" : ""}`}
+                >
+                  <div className="relative aspect-[4/5] overflow-hidden">
+                    <div
+                      className="absolute inset-x-0 -top-[12%] h-[124%]"
+                      data-speed="0.1"
+                    >
+                      <img
+                        src=${CONFIG.photo}
+                        srcset=${PHOTO_SET}
+                        sizes="(min-width: 768px) 42vw, 92vw"
+                        onError=${jpgFallback}
+                        alt="Annie et Daniel, main dans la main"
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover object-[50%_45%]"
+                      />
+                    </div>
+                  </div>
+                </div>
               </div>
+              <${Reveal} className="md:col-span-7 md:pl-8">
+                <p
+                  className="font-display text-3xl font-light leading-snug text-ivoire/85 sm:text-4xl"
+                >
+                  Et cette fois, ce ne sera pas simplement un rendez-vous entre
+                  deux amoureux.
+                </p>
+                <p
+                  className="mt-6 font-script text-6xl text-or-200 sm:text-7xl"
+                >
+                  Ce sera une alliance.
+                </p>
+                <p className="mt-6 font-display text-xl italic text-ivoire/75">
+                  Notre alliance. Notre histoire. Et surtout, notre « Oui »
+                  devant Dieu, pour toujours.
+                </p>
+                <p
+                  className="mt-8 max-w-xl text-[15px] leading-relaxed text-ivoire/55"
+                >
+                  Parce qu’au-delà de notre amour, nous croyons que Dieu a été
+                  présent dans chaque étape de notre parcours et qu’Il
+                  continuera d’être au centre de notre foyer. Et aujourd’hui,
+                  nous sommes prêts à écrire, avec Dieu, les plus belles pages
+                  de la suite de notre histoire.
+                </p>
+              <//>
             </div>
           </div>
-          <${Reveal} className="md:col-span-7 md:pl-8">
-            <p className="font-display text-3xl font-light leading-snug text-ivoire/85 sm:text-4xl">Et cette fois, ce ne sera pas simplement un rendez-vous entre deux amoureux.</p>
-            <p className="mt-6 font-script text-6xl text-or-200 sm:text-7xl">Ce sera une alliance.</p>
-            <p className="mt-6 font-display text-xl italic text-ivoire/75">Notre alliance. Notre histoire. Et surtout, notre « Oui » devant Dieu, pour toujours.</p>
-            <p className="mt-8 max-w-xl text-[15px] leading-relaxed text-ivoire/55">Parce qu’au-delà de notre amour, nous croyons que Dieu a été présent dans chaque étape de notre parcours et qu’Il continuera d’être au centre de notre foyer. Et aujourd’hui, nous sommes prêts à écrire, avec Dieu, les plus belles pages de la suite de notre histoire.</p>
-          <//>
-        </div>
-      </div>
-    </section>`;
-}
+        </section>`;
+      }
 
-function Words() {
-  const [i, setI] = useState(0);
-  const [pause, setPause] = useState(false);
-  const n = WORDS.length;
-  useEffect(() => {
-    if (pause || REDUCED) return;
-    const t = setTimeout(() => setI((k) => (k + 1) % n), 6500);
-    return () => clearTimeout(t);
-  }, [i, pause]);
-  const go = (d) => setI((k) => (k + d + n) % n);
-  const touch = useRef(0);
+      function Words() {
+        const [i, setI] = useState(0);
+        const [pause, setPause] = useState(false);
+        const n = WORDS.length;
+        useEffect(() => {
+          if (pause || REDUCED) return;
+          const t = setTimeout(() => setI((k) => (k + 1) % n), 6500);
+          return () => clearTimeout(t);
+        }, [i, pause]);
+        const go = (d) => setI((k) => (k + d + n) % n);
+        const touch = useRef(0);
 
-  return html`
-    <section id="mots" className="relative overflow-hidden px-5 py-28 md:px-8 md:py-40">
-      <div className="glow left-1/2 top-1/3 h-[26rem] w-[40rem] -translate-x-1/2 bg-or-500/25" aria-hidden="true"></div>
-      <div className="relative mx-auto max-w-6xl">
-        <${SectionTitle} kick="Nos mots" title=${html`Ce qui nous a <em className="gold-text">portés</em>`} />
+        return html` <section
+          id="mots"
+          className="relative overflow-hidden px-5 py-28 md:px-8 md:py-40"
+        >
+          <div
+            className="glow left-1/2 top-1/3 h-[26rem] w-[40rem] -translate-x-1/2 bg-or-500/25"
+            aria-hidden="true"
+          ></div>
+          <div className="relative mx-auto max-w-6xl">
+            <${SectionTitle}
+              kick="Nos mots"
+              title=${html`Ce qui nous a <em className="gold-text">portés</em>`}
+            />
 
-        <div className="mt-20 grid grid-cols-2 gap-px overflow-hidden rounded-[28px] border border-ivoire/10 bg-ivoire/10 md:grid-cols-4">
-          ${NUMBERS.map((x, k) => html`
-            <${Reveal} key=${k} delay=${k * 90} className="bg-nuit p-7 transition-colors duration-500 hover:bg-nuit-700 sm:p-9">
-              <p className="font-display text-5xl font-light text-or-200 sm:text-6xl"><${Counter} to=${x.n} suffix=${x.suffix} /></p>
-              <p className="mt-3 text-sm leading-snug text-ivoire/55">${x.label}</p>
-            <//>`)}
-        </div>
-
-        <${Reveal} className="relative mx-auto mt-20 max-w-4xl">
-          <div onMouseEnter=${() => setPause(true)} onMouseLeave=${(e) => { setPause(false); spotLeave(e); }}
-            onTouchStart=${(e) => { touch.current = e.touches[0].clientX; }}
-            onTouchEnd=${(e) => { const dx = e.changedTouches[0].clientX - touch.current; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); }}
-            onMouseMove=${spotMove(2)}
-            className="spot rounded-[32px] border border-ivoire/10 bg-gradient-to-br from-ivoire/[0.06] to-transparent px-7 py-14 text-center sm:px-16 sm:py-20" aria-live="polite">
-            <span className="block font-display text-8xl leading-none text-or-400/40" aria-hidden="true">“</span>
-            <div className="relative -mt-6 grid">
-              ${WORDS.map((w, k) => html`
-                <figure key=${k} className=${`col-start-1 row-start-1 transition-all duration-1000 ${k === i ? 'translate-y-0 opacity-100 blur-0' : 'pointer-events-none translate-y-6 opacity-0 blur-sm'}`} aria-hidden=${k !== i}>
-                  <blockquote className="font-display text-3xl font-light italic leading-snug text-ivoire sm:text-[2.6rem]">${w.quote}</blockquote>
-                  <figcaption className="mt-8">
-                    <span className="text-sm font-medium text-or-200">${w.who}</span>
-                    <span className="mx-3 text-ivoire/25">—</span>
-                    <span className="text-sm text-ivoire/50">${w.when}</span>
-                  </figcaption>
-                </figure>`)}
+            <div
+              className="mt-20 grid grid-cols-2 gap-px overflow-hidden rounded-[28px] border border-ivoire/10 bg-ivoire/10 md:grid-cols-4"
+            >
+              ${NUMBERS.map(
+                (x, k) =>
+                  html` <${Reveal}
+                    key=${k}
+                    delay=${k * 90}
+                    className="bg-nuit p-7 transition-colors duration-500 hover:bg-nuit-700 sm:p-9"
+                  >
+                    <p
+                      className="font-display text-5xl font-light text-or-200 sm:text-6xl"
+                    >
+                      <${Counter} to=${x.n} suffix=${x.suffix} />
+                    </p>
+                    <p className="mt-3 text-sm leading-snug text-ivoire/55">
+                      ${x.label}
+                    </p>
+                  <//>`,
+              )}
             </div>
-            <div className="mt-12 flex items-center justify-center gap-6">
-              <button onClick=${() => go(-1)} aria-label="Citation précédente" className="flex h-11 w-11 items-center justify-center rounded-full border border-ivoire/15 text-ivoire/70 transition hover:border-or-300 hover:text-or-200">←</button>
-              <div className="flex gap-2">
-                ${WORDS.map((_, k) => html`<button key=${k} onClick=${() => setI(k)} aria-label=${`Citation ${k + 1}`}
-                  className=${`h-1.5 rounded-full transition-all duration-700 ${k === i ? 'w-10 bg-or-300' : 'w-1.5 bg-ivoire/25 hover:bg-ivoire/50'}`}></button>`)}
+
+            <${Reveal} className="relative mx-auto mt-20 max-w-4xl">
+              <div
+                onMouseEnter=${() => setPause(true)}
+                onMouseLeave=${(e) => {
+                  setPause(false);
+                  spotLeave(e);
+                }}
+                onTouchStart=${(e) => {
+                  touch.current = e.touches[0].clientX;
+                }}
+                onTouchEnd=${(e) => {
+                  const dx = e.changedTouches[0].clientX - touch.current;
+                  if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+                }}
+                onMouseMove=${spotMove(2)}
+                className="spot rounded-[32px] border border-ivoire/10 bg-gradient-to-br from-ivoire/[0.06] to-transparent px-7 py-14 text-center sm:px-16 sm:py-20"
+                aria-live="polite"
+              >
+                <span
+                  className="block font-display text-8xl leading-none text-or-400/40"
+                  aria-hidden="true"
+                  >“</span
+                >
+                <div className="relative -mt-6 grid">
+                  ${WORDS.map(
+                    (w, k) =>
+                      html` <figure
+                        key=${k}
+                        className=${`col-start-1 row-start-1 transition-all duration-1000 ${k === i ? "translate-y-0 opacity-100 blur-0" : "pointer-events-none translate-y-6 opacity-0 blur-sm"}`}
+                        aria-hidden=${k !== i}
+                      >
+                        <blockquote
+                          className="font-display text-3xl font-light italic leading-snug text-ivoire sm:text-[2.6rem]"
+                        >
+                          ${w.quote}
+                        </blockquote>
+                        <figcaption className="mt-8">
+                          <span className="text-sm font-medium text-or-200"
+                            >${w.who}</span
+                          >
+                          <span className="mx-3 text-ivoire/25">—</span>
+                          <span className="text-sm text-ivoire/50"
+                            >${w.when}</span
+                          >
+                        </figcaption>
+                      </figure>`,
+                  )}
+                </div>
+                <div className="mt-12 flex items-center justify-center gap-6">
+                  <button
+                    onClick=${() => go(-1)}
+                    aria-label="Citation précédente"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-ivoire/15 text-ivoire/70 transition hover:border-or-300 hover:text-or-200"
+                  >
+                    ←
+                  </button>
+                  <div className="flex gap-2">
+                    ${WORDS.map(
+                      (_, k) =>
+                        html`<button
+                          key=${k}
+                          onClick=${() => setI(k)}
+                          aria-label=${`Citation ${k + 1}`}
+                          className=${`h-1.5 rounded-full transition-all duration-700 ${k === i ? "w-10 bg-or-300" : "w-1.5 bg-ivoire/25 hover:bg-ivoire/50"}`}
+                        ></button>`,
+                    )}
+                  </div>
+                  <button
+                    onClick=${() => go(1)}
+                    aria-label="Citation suivante"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-ivoire/15 text-ivoire/70 transition hover:border-or-300 hover:text-or-200"
+                  >
+                    →
+                  </button>
+                </div>
               </div>
-              <button onClick=${() => go(1)} aria-label="Citation suivante" className="flex h-11 w-11 items-center justify-center rounded-full border border-ivoire/15 text-ivoire/70 transition hover:border-or-300 hover:text-or-200">→</button>
+            <//>
+          </div>
+        </section>`;
+      }
+
+      function Places() {
+        const [i, setI] = useState(0);
+        useEffect(() => {
+          const h = (e) => setI(e.detail);
+          window.addEventListener("open-place", h);
+          return () => window.removeEventListener("open-place", h);
+        }, []);
+        const p = CONFIG.places[i];
+        const q = encodeURIComponent(p.query);
+        return html` <section
+          id="lieux"
+          className="relative bg-nuit-800 px-5 py-28 md:px-8 md:py-40"
+        >
+          <div className="mx-auto max-w-6xl">
+            <${SectionTitle}
+              kick="Lieux & plan"
+              title=${html`Deux adresses,
+                <em className="gold-text">Kondengui</em>`}
+            >
+              <p>
+                Choisissez le lieu pour afficher le plan et lancer l’itinéraire.
+              </p>
+            <//>
+
+            <${Reveal} className="mt-12 flex justify-center">
+              <div
+                className="relative flex rounded-full border border-ivoire/10 bg-ivoire/[0.03] p-1"
+                role="tablist"
+              >
+                <span
+                  className="absolute bottom-1 top-1 rounded-full bg-or-300 transition-all duration-700"
+                  style=${{
+                    left: i === 0 ? "4px" : "50%",
+                    width: "calc(50% - 4px)",
+                    transitionTimingFunction: "var(--ease)",
+                  }}
+                ></span>
+                ${CONFIG.places.map(
+                  (pl, k) =>
+                    html` <button
+                      key=${pl.key}
+                      role="tab"
+                      aria-selected=${i === k}
+                      onClick=${() => setI(k)}
+                      className=${`relative z-10 w-40 rounded-full px-4 py-2.5 text-sm font-medium transition-colors duration-500 sm:w-52 ${i === k ? "text-nuit" : "text-ivoire/70 hover:text-ivoire"}`}
+                    >
+                      ${pl.label} · ${pl.time}
+                    </button>`,
+                )}
+              </div>
+            <//>
+
+            <${Reveal}
+              delay=${100}
+              className="mt-10 grid overflow-hidden rounded-[32px] border border-ivoire/10 md:grid-cols-5"
+            >
+              <div
+                className="flex flex-col justify-between bg-gradient-to-br from-emeraude-900 to-nuit p-8 sm:p-10 md:col-span-2"
+              >
+                <div
+                  key=${p.key}
+                  className="fade-in"
+                  style=${{ animationDuration: ".9s" }}
+                >
+                  <p className=${kicker}>${p.label}</p>
+                  <p
+                    className="mt-4 font-display text-7xl font-light text-ivoire"
+                  >
+                    ${p.time}
+                  </p>
+                  <h3 className="mt-6 font-display text-3xl text-ivoire">
+                    ${p.name}
+                  </h3>
+                  <p className="mt-2 text-sm text-ivoire/55">${p.address}</p>
+                  <p className="mt-1 text-sm text-ivoire/40">${EVENT_LONG}</p>
+                </div>
+                <div className="mt-10 flex flex-col gap-3">
+                  <a
+                    className=${btnPrimary}
+                    target="_blank"
+                    rel="noopener"
+                    href=${`https://www.google.com/maps/dir/?api=1&destination=${q}`}
+                    >Obtenir l’itinéraire</a
+                  >
+                  <a
+                    className=${btnGhost}
+                    target="_blank"
+                    rel="noopener"
+                    href=${`https://www.google.com/maps/search/?api=1&query=${q}`}
+                    >Ouvrir dans Google Maps</a
+                  >
+                </div>
+              </div>
+              <iframe
+                key=${p.key}
+                title=${`Plan : ${p.name}`}
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                className="map-dark h-[380px] w-full border-0 md:col-span-3 md:h-full md:min-h-[480px]"
+                src=${`https://maps.google.com/maps?q=${q}&z=16&output=embed`}
+              ></iframe>
+            <//>
+          </div>
+        </section>`;
+      }
+
+      /* --- Billet virtuel (rendu par ticket.js sur le visuel billet.jpg) --- */
+      function Ticket({ guest }) {
+        const qr = useQr(guest.code, guest.qr);
+        const [img, setImg] = useState("");
+        const [fail, setFail] = useState(false);
+        useEffect(() => {
+          if (!qr) return;
+          let off = false;
+          setFail(false);
+          window
+            .renderTicket(guest, qr)
+            .then((u) => {
+              if (!off) setImg(u);
+            })
+            .catch(() => {
+              if (!off) setFail(true);
+            });
+          return () => {
+            off = true;
+          };
+        }, [qr, guest.code, guest.prenom, guest.nom, guest.personnes]);
+        return html` <div>
+          ${img
+            ? html`<img
+                id="ticket-print"
+                src=${img}
+                alt=${`Billet de ${guest.prenom} ${guest.nom}, code ${guest.code}`}
+                className="fade-in mx-auto w-full max-w-3xl rounded-2xl shadow-[0_40px_100px_-30px_rgba(232,203,143,.45)] ring-1 ring-or-300/30"
+                style=${{ animationDuration: "1.2s" }}
+              />`
+            : fail
+              ? html`<div className="mx-auto max-w-xs text-center">
+                  ${qr &&
+                  html`<img
+                    src=${qr}
+                    alt=${`QR code ${guest.code}`}
+                    className="mx-auto h-56 w-56 rounded-xl bg-white p-2"
+                  />`}
+                  <p className="mt-3 font-semibold text-ivoire">
+                    ${guest.code}
+                  </p>
+                </div>`
+              : html`<div
+                  className="mx-auto aspect-[1820/872] w-full max-w-3xl animate-pulse rounded-2xl bg-ivoire/5"
+                ></div>`}
+
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <button
+              onClick=${() => dl(img, `billet-annie-daniel-${guest.code}.png`)}
+              disabled=${!img}
+              className=${btnPrimary}
+            >
+              Télécharger le billet
+            </button>
+            <button
+              onClick=${() => dl(qr, `qrcode-${guest.code}.png`)}
+              disabled=${!qr}
+              className=${btnGhost}
+            >
+              Télécharger le QR code
+            </button>
+            <button
+              onClick=${() => window.print()}
+              disabled=${!img}
+              className=${btnGhost}
+            >
+              Imprimer
+            </button>
+          </div>
+        </div>`;
+      }
+
+      function Field({ label, hint, children }) {
+        return html`<label className="block"
+          ><span
+            className="mb-2 block text-[11px] font-medium uppercase tracking-[0.2em] text-ivoire/55"
+            >${label}</span
+          >${children}${hint &&
+          html`<span className="mt-1.5 block text-xs text-ivoire/40"
+            >${hint}</span
+          >`}</label
+        >`;
+      }
+
+      function TableBadge({ table, name }) {
+        return html` <div
+          className="mx-auto mt-8 inline-flex flex-col items-center gap-1 rounded-[28px] border border-or-300/30 bg-or-300/[0.06] px-9 py-4 shadow-[0_0_60px_-20px_rgba(232,203,143,.5)]"
+        >
+          <span
+            className="text-[11px] font-medium uppercase tracking-[0.35em] text-or-300/80"
+            >Votre table${table ? ` · n° ${table}` : ""}</span
+          >
+          ${table
+            ? html`<span
+                className="gold-text font-display text-5xl font-light italic leading-tight"
+                >${name || table}</span
+              >`
+            : html`<span className="py-1 text-sm text-ivoire/60"
+                >communiquée très bientôt</span
+              >`}
+        </div>`;
+      }
+
+      function Outcome({ guest: g, onReset, onChange }) {
+        const [busy, setBusy] = useState(""); // réponse en cours d'envoi
+        const [err, setErr] = useState("");
+        const [leaving, setLeaving] = useState(false); // étape de confirmation du désistement
+        const n = g.personnes || 1;
+        const e = n > 1 ? "s" : "(e)";
+
+        const answer = async (presence) => {
+          setErr("");
+          setBusy(presence);
+          try {
+            onChange(await sendAnswer(g.code, presence));
+            setLeaving(false);
+            document
+              .getElementById("rsvp")
+              ?.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" });
+          } catch (ex) {
+            setErr(ex.message);
+          } finally {
+            setBusy("");
+          }
+        };
+        const errBox =
+          err &&
+          html`<p
+            role="alert"
+            className="mx-auto mt-6 max-w-md rounded-2xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-100"
+          >
+            ${err}
+          </p>`;
+        const back = html`<p className="mt-10 text-center">
+          <button
+            onClick=${onReset}
+            className="ulink text-sm text-ivoire/60 hover:text-ivoire"
+          >
+            Rechercher un autre billet
+          </button>
+        </p>`;
+
+        if (g.presence === "non") {
+          return html` <div className="mx-auto max-w-lg py-8 text-center">
+            <p className="font-script text-6xl text-or-200">Merci</p>
+            <h3 className="mt-4 font-display text-3xl font-light text-ivoire">
+              ${g.prenom}, vous serez dans nos pensées
+            </h3>
+            <p className="mt-4 text-sm leading-relaxed text-ivoire/60">
+              Nous avons bien noté que vous ne pourrez pas être des nôtres le 12
+              décembre. Si votre situation change, vous pouvez toujours revenir
+              sur votre réponse.
+            </p>
+            <div className="mt-8">
+              <button
+                onClick=${() => answer("oui")}
+                disabled=${Boolean(busy)}
+                className=${btnGhost}
+              >
+                ${busy ? "Enregistrement…" : "Finalement, je pourrai venir"}
+              </button>
             </div>
-          </div>
-        <//>
-      </div>
-    </section>`;
-}
+            ${errBox} ${back}
+          </div>`;
+        }
 
-function Places() {
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    const h = (e) => setI(e.detail);
-    window.addEventListener('open-place', h);
-    return () => window.removeEventListener('open-place', h);
-  }, []);
-  const p = CONFIG.places[i];
-  const q = encodeURIComponent(p.query);
-  return html`
-    <section id="lieux" className="relative bg-nuit-800 px-5 py-28 md:px-8 md:py-40">
-      <div className="mx-auto max-w-6xl">
-        <${SectionTitle} kick="Lieux & plan" title=${html`Deux adresses, <em className="gold-text">Kondengui</em>`}>
-          <p>Choisissez le lieu pour afficher le plan et lancer l’itinéraire.</p>
-        <//>
-
-        <${Reveal} className="mt-12 flex justify-center">
-          <div className="relative flex rounded-full border border-ivoire/10 bg-ivoire/[0.03] p-1" role="tablist">
-            <span className="absolute bottom-1 top-1 rounded-full bg-or-300 transition-all duration-700" style=${{ left: i === 0 ? '4px' : '50%', width: 'calc(50% - 4px)', transitionTimingFunction: 'var(--ease)' }}></span>
-            ${CONFIG.places.map((pl, k) => html`
-              <button key=${pl.key} role="tab" aria-selected=${i === k} onClick=${() => setI(k)}
-                className=${`relative z-10 w-40 rounded-full px-4 py-2.5 text-sm font-medium transition-colors duration-500 sm:w-52 ${i === k ? 'text-nuit' : 'text-ivoire/70 hover:text-ivoire'}`}>
-                ${pl.label} · ${pl.time}
-              </button>`)}
-          </div>
-        <//>
-
-        <${Reveal} delay=${100} className="mt-10 grid overflow-hidden rounded-[32px] border border-ivoire/10 md:grid-cols-5">
-          <div className="flex flex-col justify-between bg-gradient-to-br from-emeraude-900 to-nuit p-8 sm:p-10 md:col-span-2">
-            <div key=${p.key} className="fade-in" style=${{ animationDuration: '.9s' }}>
-              <p className=${kicker}>${p.label}</p>
-              <p className="mt-4 font-display text-7xl font-light text-ivoire">${p.time}</p>
-              <h3 className="mt-6 font-display text-3xl text-ivoire">${p.name}</h3>
-              <p className="mt-2 text-sm text-ivoire/55">${p.address}</p>
-              <p className="mt-1 text-sm text-ivoire/40">${EVENT_LONG}</p>
+        if (g.presence !== "oui") {
+          return html` <div className="mx-auto max-w-xl py-6 text-center">
+            <p className=${kicker}>Votre invitation</p>
+            <h3
+              className="mt-4 font-display text-4xl font-light text-ivoire sm:text-5xl"
+            >
+              Bonjour, ${g.prenom}
+            </h3>
+            <p
+              className="mx-auto mt-5 max-w-md text-base leading-relaxed text-ivoire/70"
+            >
+              Serez-vous des nôtres le
+              <span className="text-or-200">${EVENT_LONG.toLowerCase()}</span
+              >${n > 1
+                ? html` <span className="whitespace-nowrap"
+                    >(invitation pour ${n} personnes)</span
+                  >`
+                : ""}
+              ?
+            </p>
+            <p className="mx-auto mt-3 max-w-md text-sm text-ivoire/50">
+              Votre billet et son QR code s’afficheront dès que vous aurez
+              confirmé votre présence.
+            </p>
+            <div className="mt-9 flex flex-wrap justify-center gap-3">
+              <button
+                onClick=${() => answer("oui")}
+                disabled=${Boolean(busy)}
+                className=${btnPrimary}
+              >
+                ${busy === "oui"
+                  ? "Enregistrement…"
+                  : `Oui, je serai présent${e}`}
+              </button>
+              <button
+                onClick=${() => answer("non")}
+                disabled=${Boolean(busy)}
+                className=${btnGhost}
+              >
+                ${busy === "non"
+                  ? "Enregistrement…"
+                  : "Je ne pourrai pas venir"}
+              </button>
             </div>
-            <div className="mt-10 flex flex-col gap-3">
-              <a className=${btnPrimary} target="_blank" rel="noopener" href=${`https://www.google.com/maps/dir/?api=1&destination=${q}`}>Obtenir l’itinéraire</a>
-              <a className=${btnGhost} target="_blank" rel="noopener" href=${`https://www.google.com/maps/search/?api=1&query=${q}`}>Ouvrir dans Google Maps</a>
+            ${errBox} ${back}
+          </div>`;
+        }
+
+        return html` <div>
+          <div className="mb-10 text-center">
+            <p className=${kicker}>Wedding Pass</p>
+            <h3
+              className="mt-4 font-display text-4xl font-light text-ivoire sm:text-5xl"
+            >
+              Bienvenue, ${g.prenom}
+            </h3>
+            <p
+              className="mx-auto mt-4 inline-flex items-center gap-2 rounded-full bg-emeraude-400/15 px-4 py-1.5 text-xs font-medium text-emeraude-300 ring-1 ring-emeraude-400/30"
+            >
+              ✓ Présence confirmée
+            </p>
+            <p
+              className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-ivoire/60"
+            >
+              Voici votre billet${n > 1 ? ` pour ${n} personnes` : ""}.
+              Téléchargez-le ou imprimez-le : son QR code vous sera demandé à
+              l’entrée.
+            </p>
+            <${TableBadge} table=${g.table} name=${g.tableName} />
+          </div>
+          <${Ticket} guest=${g} />
+          <div
+            className="mx-auto mt-12 max-w-md border-t border-ivoire/10 pt-8 text-center"
+          >
+            ${leaving
+              ? html` <p
+                    className="font-display text-2xl font-light text-ivoire"
+                  >
+                    Vous ne pourrez plus venir ?
+                  </p>
+                  <p className="mt-2 text-sm text-ivoire/55">
+                    Votre place sera libérée et votre billet ne sera plus
+                    valable. Vous pourrez revenir sur votre réponse plus tard.
+                  </p>
+                  <div className="mt-6 flex flex-wrap justify-center gap-3">
+                    <button
+                      onClick=${() => answer("non")}
+                      disabled=${Boolean(busy)}
+                      className="inline-flex items-center justify-center rounded-full border border-red-400/40 bg-red-500/10 px-6 py-3 text-sm font-medium text-red-100 transition hover:bg-red-500/20 disabled:opacity-50"
+                    >
+                      ${busy ? "Enregistrement…" : "Confirmer mon désistement"}
+                    </button>
+                    <button
+                      onClick=${() => setLeaving(false)}
+                      disabled=${Boolean(busy)}
+                      className=${btnGhost}
+                    >
+                      Garder ma place
+                    </button>
+                  </div>`
+              : html`<p className="text-sm text-ivoire/50">
+                  Un empêchement ?
+                  <button
+                    onClick=${() => setLeaving(true)}
+                    className="ulink text-ivoire/75 hover:text-ivoire"
+                  >
+                    Je ne pourrai finalement pas venir
+                  </button>
+                </p>`}
+            ${errBox}
+          </div>
+          ${back}
+        </div>`;
+      }
+
+      function Rsvp() {
+        const [guest, setGuest] = useState(null);
+        const [busy, setBusy] = useState(false);
+        const [q, setQ] = useState("");
+        const [err, setErr] = useState("");
+
+        const runSearch = async (val) => {
+          setErr("");
+          const code = (val
+            .trim()
+            .toUpperCase()
+            .replace(/\s+/g, "")
+            .match(CODE_RE) || [])[0];
+          if (!code) {
+            setErr("Saisissez le code de votre billet, par exemple AD-7K3M9Q.");
+            return;
+          }
+          setBusy(true);
+          try {
+            const g = await findInvitation(code);
+            if (!g)
+              setErr(
+                "Aucun billet trouvé pour ce code. Vérifiez-le dans le message que vous avez reçu.",
+              );
+            else setGuest(g);
+          } catch (e) {
+            setErr(e.message);
+          } finally {
+            setBusy(false);
+          }
+        };
+
+        useEffect(() => {
+          const code = new URLSearchParams(location.search).get("code");
+          if (code) {
+            setQ(code);
+            runSearch(code);
+            setTimeout(
+              () =>
+                document
+                  .getElementById("rsvp")
+                  ?.scrollIntoView({ behavior: "smooth" }),
+              REDUCED ? 0 : 2800,
+            );
+          }
+        }, []);
+
+        const reset = () => {
+          setGuest(null);
+          setErr("");
+          setQ("");
+        };
+
+        return html` <section
+          id="rsvp"
+          className="relative overflow-hidden px-5 py-28 md:px-8 md:py-40"
+        >
+          <div
+            className="glow -left-40 top-20 h-[30rem] w-[30rem] bg-emeraude-700"
+            aria-hidden="true"
+          ></div>
+          <div
+            className="glow -right-40 bottom-0 h-[26rem] w-[26rem] bg-brule-500/25"
+            style=${{ animationDelay: "-9s" }}
+            aria-hidden="true"
+          ></div>
+          <div className="relative mx-auto max-w-4xl">
+            <${SectionTitle}
+              kick="Votre invitation"
+              title=${html`Retrouvez
+                <em className="gold-text">votre billet</em>`}
+            >
+              <p>
+                Saisissez le code reçu avec votre invitation pour confirmer
+                votre présence et afficher votre billet nominatif, son QR code
+                et votre table.
+              </p>
+            <//>
+
+            <${Reveal} delay=${100} className="mt-16">
+              <div
+                className="rounded-[32px] border border-ivoire/10 bg-nuit-800/70 p-6 shadow-[0_50px_120px_-40px_rgba(0,0,0,.8)] backdrop-blur-xl sm:p-12"
+              >
+                ${guest
+                  ? html`<${Outcome}
+                      guest=${guest}
+                      onReset=${reset}
+                      onChange=${setGuest}
+                    />`
+                  : html` <form
+                      onSubmit=${(e) => {
+                        e.preventDefault();
+                        runSearch(q);
+                      }}
+                      className="mx-auto max-w-xl space-y-6"
+                    >
+                      <${Field}
+                        label="Code de votre billet"
+                        hint="Il figure dans le message d’invitation, par exemple AD-7K3M9Q."
+                      >
+                        <input
+                          className="field text-center uppercase tracking-[0.3em]"
+                          value=${q}
+                          onChange=${(e) => setQ(e.target.value)}
+                          placeholder="AD-XXXXXX"
+                          autocomplete="off"
+                          autocapitalize="characters"
+                          spellcheck="false"
+                        />
+                      <//>
+                      ${err &&
+                      html`<p
+                        role="alert"
+                        className="rounded-2xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-100"
+                      >
+                        ${err}
+                      </p>`}
+                      <div className="text-center">
+                        <button
+                          type="submit"
+                          disabled=${busy}
+                          className=${btnPrimary}
+                        >
+                          ${busy ? "Recherche…" : "Ouvrir mon invitation"}
+                        </button>
+                      </div>
+                    </form>`}
+              </div>
+            <//>
+          </div>
+        </section>`;
+      }
+
+      function Footer() {
+        return html` <footer
+          className="relative overflow-hidden border-t border-ivoire/10 px-5 pb-10 pt-24 md:px-8"
+        >
+          <div className="mx-auto max-w-6xl">
+            <${Reveal} className="text-center">
+              <p className="font-display text-xl italic text-or-200/90">
+                « Les cordons à trois brins ne se rompent pas facilement. »
+              </p>
+              <p
+                className="mt-2 text-xs uppercase tracking-[0.3em] text-ivoire/40"
+              >
+                Ecclésiaste 4:12
+              </p>
+            <//>
+            <div className="mt-16 overflow-hidden">
+              <p
+                className="select-none text-center font-script text-[clamp(4.5rem,18vw,15rem)] leading-[1.1] gold-text"
+                data-speed="-0.05"
+              >
+                Annie & Daniel
+              </p>
             </div>
+            <div
+              className="mt-12 flex flex-col items-center justify-between gap-6 border-t border-ivoire/10 pt-8 text-sm text-ivoire/50 md:flex-row"
+            >
+              <p>${EVENT_LONG} · Kondengui, Yaoundé</p>
+              <ul className="flex flex-wrap justify-center gap-6">
+                ${[
+                  ["programme", "Programme"],
+                  ["histoire", "Histoire"],
+                  ["lieux", "Lieux"],
+                  ["rsvp", "Invitation"],
+                ].map(
+                  ([id, l]) =>
+                    html`<li key=${id}>
+                      <a href=${"#" + id} className="ulink hover:text-ivoire"
+                        >${l}</a
+                      >
+                    </li>`,
+                )}
+              </ul>
+              <a href="#accueil" className="ulink hover:text-ivoire"
+                >Retour en haut ↑</a
+              >
+            </div>
+            <p className="mt-8 text-center text-xs text-ivoire/30">
+              Avec tout notre amour, merci de faire partie de notre histoire.
+            </p>
           </div>
-          <iframe key=${p.key} title=${`Plan : ${p.name}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade"
-            className="map-dark h-[380px] w-full border-0 md:col-span-3 md:h-full md:min-h-[480px]"
-            src=${`https://maps.google.com/maps?q=${q}&z=16&output=embed`}></iframe>
-        <//>
-      </div>
-    </section>`;
-}
+        </footer>`;
+      }
 
-/* --- Billet virtuel (rendu par ticket.js sur le visuel billet.jpg) --- */
-function Ticket({ guest }) {
-  const qr = useQr(guest.code, guest.qr);
-  const [img, setImg] = useState('');
-  const [fail, setFail] = useState(false);
-  useEffect(() => {
-    if (!qr) return;
-    let off = false;
-    setFail(false);
-    window.renderTicket(guest, qr).then((u) => { if (!off) setImg(u); }).catch(() => { if (!off) setFail(true); });
-    return () => { off = true; };
-  }, [qr, guest.code, guest.prenom, guest.nom, guest.personnes]);
-  return html`
-    <div>
-      ${img
-        ? html`<img id="ticket-print" src=${img} alt=${`Billet de ${guest.prenom} ${guest.nom}, code ${guest.code}`} className="fade-in mx-auto w-full max-w-3xl rounded-2xl shadow-[0_40px_100px_-30px_rgba(232,203,143,.45)] ring-1 ring-or-300/30" style=${{ animationDuration: '1.2s' }} />`
-        : fail
-          ? html`<div className="mx-auto max-w-xs text-center">${qr && html`<img src=${qr} alt=${`QR code ${guest.code}`} className="mx-auto h-56 w-56 rounded-xl bg-white p-2" />`}<p className="mt-3 font-semibold text-ivoire">${guest.code}</p></div>`
-          : html`<div className="mx-auto aspect-[1820/872] w-full max-w-3xl animate-pulse rounded-2xl bg-ivoire/5"></div>`}
+      function App() {
+        useParallax();
+        return html`<${Fragment}
+          ><${Nav} />
+          <main>
+            <${Hero} /><${Marquee} /><${Programme} /><${Timeline} /><${Words} /><${Places} /><${Rsvp} />
+          </main>
+          <${Footer}
+        /><//>`;
+      }
 
-      <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <button onClick=${() => dl(img, `billet-annie-daniel-${guest.code}.png`)} disabled=${!img} className=${btnPrimary}>Télécharger le billet</button>
-        <button onClick=${() => dl(qr, `qrcode-${guest.code}.png`)} disabled=${!qr} className=${btnGhost}>Télécharger le QR code</button>
-        <button onClick=${() => window.print()} disabled=${!img} className=${btnGhost}>Imprimer</button>
-      </div>
-    </div>`;
-}
-
-function Field({ label, hint, children }) {
-  return html`<label className="block"><span className="mb-2 block text-[11px] font-medium uppercase tracking-[0.2em] text-ivoire/55">${label}</span>${children}${hint && html`<span className="mt-1.5 block text-xs text-ivoire/40">${hint}</span>`}</label>`;
-}
-
-function TableBadge({ table, name }) {
-  return html`
-    <div className="mx-auto mt-8 inline-flex flex-col items-center gap-1 rounded-[28px] border border-or-300/30 bg-or-300/[0.06] px-9 py-4 shadow-[0_0_60px_-20px_rgba(232,203,143,.5)]">
-      <span className="text-[11px] font-medium uppercase tracking-[0.35em] text-or-300/80">Votre table${table ? ` · n° ${table}` : ''}</span>
-      ${table
-        ? html`<span className="gold-text font-display text-5xl font-light italic leading-tight">${name || table}</span>`
-        : html`<span className="py-1 text-sm text-ivoire/60">communiquée très bientôt</span>`}
-    </div>`;
-}
-
-function Outcome({ guest: g, onReset, onChange }) {
-  const [busy, setBusy] = useState('');       // réponse en cours d'envoi
-  const [err, setErr] = useState('');
-  const [leaving, setLeaving] = useState(false); // étape de confirmation du désistement
-  const n = g.personnes || 1;
-  const e = n > 1 ? 's' : '(e)';
-
-  const answer = async (presence) => {
-    setErr(''); setBusy(presence);
-    try {
-      onChange(await sendAnswer(g.code, presence));
-      setLeaving(false);
-      document.getElementById('rsvp')?.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth' });
-    } catch (ex) { setErr(ex.message); }
-    finally { setBusy(''); }
-  };
-  const errBox = err && html`<p role="alert" className="mx-auto mt-6 max-w-md rounded-2xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-100">${err}</p>`;
-  const back = html`<p className="mt-10 text-center"><button onClick=${onReset} className="ulink text-sm text-ivoire/60 hover:text-ivoire">Rechercher un autre billet</button></p>`;
-
-  if (g.presence === 'non') {
-    return html`
-      <div className="mx-auto max-w-lg py-8 text-center">
-        <p className="font-script text-6xl text-or-200">Merci</p>
-        <h3 className="mt-4 font-display text-3xl font-light text-ivoire">${g.prenom}, vous serez dans nos pensées</h3>
-        <p className="mt-4 text-sm leading-relaxed text-ivoire/60">Nous avons bien noté que vous ne pourrez pas être des nôtres le 12 décembre. Si votre situation change, vous pouvez toujours revenir sur votre réponse.</p>
-        <div className="mt-8"><button onClick=${() => answer('oui')} disabled=${Boolean(busy)} className=${btnGhost}>${busy ? 'Enregistrement…' : 'Finalement, je pourrai venir'}</button></div>
-        ${errBox}
-        ${back}
-      </div>`;
-  }
-
-  if (g.presence !== 'oui') {
-    return html`
-      <div className="mx-auto max-w-xl py-6 text-center">
-        <p className=${kicker}>Votre invitation</p>
-        <h3 className="mt-4 font-display text-4xl font-light text-ivoire sm:text-5xl">Bonjour, ${g.prenom}</h3>
-        <p className="mx-auto mt-5 max-w-md text-base leading-relaxed text-ivoire/70">
-          Serez-vous des nôtres le <span className="text-or-200">${EVENT_LONG.toLowerCase()}</span>${n > 1 ? html` <span className="whitespace-nowrap">(invitation pour ${n} personnes)</span>` : ''} ?</p>
-        <p className="mx-auto mt-3 max-w-md text-sm text-ivoire/50">Votre billet et son QR code s’afficheront dès que vous aurez confirmé votre présence.</p>
-        <div className="mt-9 flex flex-wrap justify-center gap-3">
-          <button onClick=${() => answer('oui')} disabled=${Boolean(busy)} className=${btnPrimary}>${busy === 'oui' ? 'Enregistrement…' : `Oui, je serai présent${e}`}</button>
-          <button onClick=${() => answer('non')} disabled=${Boolean(busy)} className=${btnGhost}>${busy === 'non' ? 'Enregistrement…' : 'Je ne pourrai pas venir'}</button>
-        </div>
-        ${errBox}
-        ${back}
-      </div>`;
-  }
-
-  return html`
-    <div>
-      <div className="mb-10 text-center">
-        <p className=${kicker}>Wedding Pass</p>
-        <h3 className="mt-4 font-display text-4xl font-light text-ivoire sm:text-5xl">Bienvenue, ${g.prenom}</h3>
-        <p className="mx-auto mt-4 inline-flex items-center gap-2 rounded-full bg-emeraude-400/15 px-4 py-1.5 text-xs font-medium text-emeraude-300 ring-1 ring-emeraude-400/30">✓ Présence confirmée</p>
-        <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-ivoire/60">Voici votre billet${n > 1 ? ` pour ${n} personnes` : ''}. Téléchargez-le ou imprimez-le : son QR code vous sera demandé à l’entrée.</p>
-        <${TableBadge} table=${g.table} name=${g.tableName} />
-      </div>
-      <${Ticket} guest=${g} />
-      <div className="mx-auto mt-12 max-w-md border-t border-ivoire/10 pt-8 text-center">
-        ${leaving
-          ? html`
-            <p className="font-display text-2xl font-light text-ivoire">Vous ne pourrez plus venir ?</p>
-            <p className="mt-2 text-sm text-ivoire/55">Votre place sera libérée et votre billet ne sera plus valable. Vous pourrez revenir sur votre réponse plus tard.</p>
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <button onClick=${() => answer('non')} disabled=${Boolean(busy)} className="inline-flex items-center justify-center rounded-full border border-red-400/40 bg-red-500/10 px-6 py-3 text-sm font-medium text-red-100 transition hover:bg-red-500/20 disabled:opacity-50">${busy ? 'Enregistrement…' : 'Confirmer mon désistement'}</button>
-              <button onClick=${() => setLeaving(false)} disabled=${Boolean(busy)} className=${btnGhost}>Garder ma place</button>
-            </div>`
-          : html`<p className="text-sm text-ivoire/50">Un empêchement ? <button onClick=${() => setLeaving(true)} className="ulink text-ivoire/75 hover:text-ivoire">Je ne pourrai finalement pas venir</button></p>`}
-        ${errBox}
-      </div>
-      ${back}
-    </div>`;
-}
-
-function Rsvp() {
-  const [guest, setGuest] = useState(null);
-  const [busy, setBusy] = useState(false);
-  const [q, setQ] = useState('');
-  const [err, setErr] = useState('');
-
-  const runSearch = async (val) => {
-    setErr('');
-    const code = (val.trim().toUpperCase().replace(/\s+/g, '').match(CODE_RE) || [])[0];
-    if (!code) { setErr('Saisissez le code de votre billet, par exemple AD-7K3M9Q.'); return; }
-    setBusy(true);
-    try {
-      const g = await findInvitation(code);
-      if (!g) setErr('Aucun billet trouvé pour ce code. Vérifiez-le dans le message que vous avez reçu.');
-      else setGuest(g);
-    } catch (e) { setErr(e.message); }
-    finally { setBusy(false); }
-  };
-
-  useEffect(() => {
-    const code = new URLSearchParams(location.search).get('code');
-    if (code) {
-      setQ(code); runSearch(code);
-      setTimeout(() => document.getElementById('rsvp')?.scrollIntoView({ behavior: 'smooth' }), REDUCED ? 0 : 2800);
-    }
-  }, []);
-
-  const reset = () => { setGuest(null); setErr(''); setQ(''); };
-
-  return html`
-    <section id="rsvp" className="relative overflow-hidden px-5 py-28 md:px-8 md:py-40">
-      <div className="glow -left-40 top-20 h-[30rem] w-[30rem] bg-emeraude-700" aria-hidden="true"></div>
-      <div className="glow -right-40 bottom-0 h-[26rem] w-[26rem] bg-brule-500/25" style=${{ animationDelay: '-9s' }} aria-hidden="true"></div>
-      <div className="relative mx-auto max-w-4xl">
-        <${SectionTitle} kick="Votre invitation" title=${html`Retrouvez <em className="gold-text">votre billet</em>`}>
-          <p>Saisissez le code reçu avec votre invitation pour confirmer votre présence et afficher votre billet nominatif, son QR code et votre table.</p>
-        <//>
-
-        <${Reveal} delay=${100} className="mt-16">
-          <div className="rounded-[32px] border border-ivoire/10 bg-nuit-800/70 p-6 shadow-[0_50px_120px_-40px_rgba(0,0,0,.8)] backdrop-blur-xl sm:p-12">
-            ${guest
-              ? html`<${Outcome} guest=${guest} onReset=${reset} onChange=${setGuest} />`
-              : html`
-                <form onSubmit=${(e) => { e.preventDefault(); runSearch(q); }} className="mx-auto max-w-xl space-y-6">
-                  <${Field} label="Code de votre billet" hint="Il figure dans le message d’invitation, par exemple AD-7K3M9Q.">
-                    <input className="field text-center uppercase tracking-[0.3em]" value=${q} onChange=${(e) => setQ(e.target.value)} placeholder="AD-XXXXXX" autoComplete="off" autoCapitalize="characters" spellCheck="false" />
-                  <//>
-                  ${err && html`<p role="alert" className="rounded-2xl border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-100">${err}</p>`}
-                  <div className="text-center"><button type="submit" disabled=${busy} className=${btnPrimary}>${busy ? 'Recherche…' : 'Ouvrir mon invitation'}</button></div>
-                </form>`}
-          </div>
-        <//>
-      </div>
-    </section>`;
-}
-
-function Footer() {
-  return html`
-    <footer className="relative overflow-hidden border-t border-ivoire/10 px-5 pb-10 pt-24 md:px-8">
-      <div className="mx-auto max-w-6xl">
-        <${Reveal} className="text-center">
-          <p className="font-display text-xl italic text-or-200/90">« Les cordons à trois brins ne se rompent pas facilement. »</p>
-          <p className="mt-2 text-xs uppercase tracking-[0.3em] text-ivoire/40">Ecclésiaste 4:12</p>
-        <//>
-        <div className="mt-16 overflow-hidden">
-          <p className="select-none text-center font-script text-[clamp(4.5rem,18vw,15rem)] leading-[1.1] gold-text" data-speed="-0.05">Annie & Daniel</p>
-        </div>
-        <div className="mt-12 flex flex-col items-center justify-between gap-6 border-t border-ivoire/10 pt-8 text-sm text-ivoire/50 md:flex-row">
-          <p>${EVENT_LONG} · Kondengui, Yaoundé</p>
-          <ul className="flex flex-wrap justify-center gap-6">
-            ${[['programme', 'Programme'], ['histoire', 'Histoire'], ['lieux', 'Lieux'], ['rsvp', 'Invitation']].map(([id, l]) => html`<li key=${id}><a href=${'#' + id} className="ulink hover:text-ivoire">${l}</a></li>`)}
-          </ul>
-          <a href="#accueil" className="ulink hover:text-ivoire">Retour en haut ↑</a>
-        </div>
-        <p className="mt-8 text-center text-xs text-ivoire/30">Avec tout notre amour, merci de faire partie de notre histoire.</p>
-      </div>
-    </footer>`;
-}
-
-function App() {
-  useParallax();
-  return html`<${Fragment}><${Nav} /><main><${Hero} /><${Marquee} /><${Programme} /><${Timeline} /><${Words} /><${Places} /><${Rsvp} /></main><${Footer} /><//>`;
-}
-
-ReactDOM.createRoot(document.getElementById('root')).render(html`<${App} />`);
-</script>
-</body>
+      ReactDOM.createRoot(document.getElementById("root")).render(
+        html`<${App} />`,
+      );
+    </script>
+  </body>
 </html>
