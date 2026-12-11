@@ -57,8 +57,9 @@
   .salle .lg-t { fill: #03110C; font: 600 15px Inter, sans-serif; letter-spacing: 3px; text-anchor: middle; }
   .salle .lg-n { fill: #03110C; font: 28px 'Great Vibes', cursive; text-anchor: middle; }
   .salle .lg-c { fill: #E8CB8F; }
+  .salle .alc .top { stroke: #F08AA6; stroke-width: 3; }
 </style>
-<link rel="stylesheet" href="/tw.css?v=5">
+<link rel="stylesheet" href="/tw.css?v=6">
 </head>
 <body class="font-sans">
 <div id="root"></div>
@@ -187,6 +188,8 @@ const ICONS = {
   share: 'M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v14',
   check: 'M20 6 9 17l-5-5',
   x: 'M18 6 6 18M6 6l12 12',
+  glass: 'M7.5 3h9l-.6 5.6a3.9 3.9 0 0 1-7.8 0zM12 12.5V20M8.5 21h7',
+  print: 'M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z',
   csv: 'M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h8',
 };
 const Icon = ({ name, className = 'h-4 w-4' }) => html`
@@ -532,7 +535,7 @@ function Seats({ used, seats }) {
   return html`<div className="flex gap-1">${Array.from({ length: seats }, (_, i) => html`<span key=${i} className=${'h-2 flex-1 rounded-full ' + (i < used ? 'bg-gradient-to-r from-or-400 to-or-200' : 'bg-ivoire/10')}></span>`)}</div>`;
 }
 
-function TableModal({ n, data, onClose, assign, onShare, rename }) {
+function TableModal({ n, data, onClose, assign, onShare, rename, setAlcool, toast }) {
   const plan = data.plan, t = plan.list[n - 1];
   const free = plan.seats - t.used;
   const [name, setName] = useState(t.name);
@@ -558,6 +561,17 @@ function TableModal({ n, data, onClose, assign, onShare, rename }) {
         <p className="tnum shrink-0 pb-1 text-sm text-ivoire/60">${t.used}/${plan.seats} places</p>
       </div>
       <div className="mt-4"><${Seats} used=${t.used} seats=${plan.seats} /></div>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <button role="switch" aria-checked=${t.alcool} disabled=${busy} onClick=${async () => { setBusy(true); await setAlcool(n, !t.alcool); setBusy(false); }}
+          className=${'flex flex-1 items-center gap-3 rounded-2xl px-4 py-3 text-left transition ' + (t.alcool ? 'bg-vin/20 ring-1 ring-vin-300/40' : 'bg-ivoire/[0.04] hover:bg-ivoire/[0.07]')}>
+          <${Icon} name="glass" className=${'h-5 w-5 shrink-0 ' + (t.alcool ? 'text-vin-300' : 'text-ivoire/40')} />
+          <span className="min-w-0 flex-1"><span className="block text-sm font-medium">Table alcoolisée</span>
+            <span className="block text-xs text-ivoire/45">Indiquée sur le plan imprimé pour le service</span></span>
+          <span className=${'relative h-6 w-11 shrink-0 rounded-full transition ' + (t.alcool ? 'bg-vin-300' : 'bg-ivoire/15')}>
+            <span className=${'absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ' + (t.alcool ? 'left-[22px]' : 'left-0.5')}></span></span>
+        </button>
+        <button className=${btnLine + ' !rounded-2xl'} onClick=${() => { if (!printChevalets([t])) toast('Autorisez les fenêtres pop-up pour imprimer.'); }}><${Icon} name="print" />Chevalet</button>
+      </div>
       <ul className="mt-6 space-y-2">
         ${!t.guests.length && html`<li className="rounded-2xl border border-dashed border-ivoire/10 px-4 py-6 text-center text-sm text-ivoire/45">Personne à cette table pour l’instant.</li>`}
         ${t.guests.map((g) => html`
@@ -613,6 +627,14 @@ const withDefaults = (saved, count) => {
   return saved ? { ...base, ...saved, loge: saved.loge || base.loge, tables: { ...base.tables, ...(saved.tables || {}) } } : base;
 };
 
+// Pastille « verre de vin » des tables alcoolisées
+const VIN = '#8B1E3F';
+const AlcMark = ({ x, y, k = 1 }) => html`<g className="alc" transform=${`translate(${x} ${y}) scale(${k})`}>
+  <circle r="13" fill=${VIN} stroke="#fff" strokeWidth="2" />
+  <path d="M-4.8 -7h9.6c0 5.2-2.2 7.6-4.8 7.6s-4.8-2.4-4.8-7.6z" fill="#fff" />
+  <path d="M0 0.6v5.4M-3.4 6.4h6.8" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" />
+</g>`;
+
 function SallePlan({ plan, layout, dragId, svgRef, onDown, onMove, onUp }) {
   const S = SALLE, k = layout.scale || 1, R = 34 * k, CD = 47 * k, CR = 8 * k;
   const L = layout.loge, LW = 180, LH = 90;
@@ -633,8 +655,8 @@ function SallePlan({ plan, layout, dragId, svgRef, onDown, onMove, onUp }) {
       ${plan.list.map((t) => {
         const p = layout.tables[t.n];
         if (!p) return null;
-        const full = t.used >= plan.seats;
-        return html`<g key=${t.n} className=${'tb' + (full ? ' full' : '') + (dragId === t.n ? ' drag' : '')} onPointerDown=${onDown(t.n)}>
+        const full = t.used >= plan.seats, ba = -Math.PI / 2 + Math.PI / plan.seats;   // badge entre les 2 premières chaises
+        return html`<g key=${t.n} className=${'tb' + (full ? ' full' : '') + (t.alcool ? ' alc' : '') + (dragId === t.n ? ' drag' : '')} onPointerDown=${onDown(t.n)}>
           ${Array.from({ length: plan.seats }, (_, i) => {
             const a = (i / plan.seats) * 2 * Math.PI - Math.PI / 2;
             return html`<circle key=${i} className=${'chair' + (i < t.used ? ' on' : '')} cx=${p.x + CD * Math.cos(a)} cy=${p.y + CD * Math.sin(a)} r=${CR} />`;
@@ -642,6 +664,7 @@ function SallePlan({ plan, layout, dragId, svgRef, onDown, onMove, onUp }) {
           <circle className="top" cx=${p.x} cy=${p.y} r=${R} />
           <text className="num" x=${p.x} y=${p.y + 3 * k} fontSize=${22 * k}>${t.n}</text>
           <text className="nm" x=${p.x} y=${p.y + 19 * k} fontSize=${(t.name.length > 9 ? 8.5 : 10.5) * k}>${t.name}</text>
+          ${t.alcool && html`<${AlcMark} x=${p.x + 64 * k * Math.cos(ba)} y=${p.y + 64 * k * Math.sin(ba)} k=${k} />`}
         </g>`;
       })}
     </svg>`;
@@ -651,7 +674,8 @@ function SallePlan({ plan, layout, dragId, svgRef, onDown, onMove, onUp }) {
 function printSalle(svgEl, plan) {
   const w = window.open('', '_blank');
   if (!w) return false;
-  const cards = plan.list.map((t) => `<div class="card"><div class="h"><b>${t.n} · ${escHtml(t.name)}</b><span>${t.used}/${plan.seats}</span></div>
+  const nAlc = plan.list.filter((t) => t.alcool).length;
+  const cards = plan.list.map((t) => `<div class="card${t.alcool ? ' alc-card' : ''}"><div class="h"><b>${t.n} · ${escHtml(t.name)}${t.alcool ? ' <em class="alc-b">🍷 Alcool</em>' : ''}</b><span>${t.used}/${plan.seats}</span></div>
     <p>${t.guests.map((g) => escHtml(`${g.prenom} ${g.nom}`) + ((g.personnes || 1) > 1 ? ` ×${g.personnes}` : '')).join(' · ') || '<i>—</i>'}</p></div>`).join('');
   w.document.write(`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Plan de salle — Annie & Daniel</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Great+Vibes&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -662,7 +686,7 @@ function printSalle(svgEl, plan) {
   header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #C0954D; margin-bottom: 4mm; }
   h1 { font: 30pt 'Great Vibes', cursive; color: #8A6A1F; margin: 0; }
   header p { font-size: 9pt; letter-spacing: .15em; text-transform: uppercase; margin: 0; }
-  svg { width: 100%; height: auto; }
+  svg.salle { display: block; width: 100%; height: 170mm; }   /* A4 paysage : 190 mm utiles - en-tête */
   .salle .room { fill: #fff; stroke: #0A3024; stroke-width: 4; } .salle .door { fill: #fff; }
   .salle .lbl { fill: #0A3024; font: 600 15px Inter, sans-serif; letter-spacing: 3px; }
   .salle .top { fill: #F3EAD2; stroke: #0A3024; stroke-width: 2; }
@@ -670,16 +694,63 @@ function printSalle(svgEl, plan) {
   .salle .num { fill: #0A3024; font-family: Inter, sans-serif; font-weight: 600; text-anchor: middle; }
   .salle .nm { fill: #5B4A1C; font-family: Inter, sans-serif; text-anchor: middle; }
   .salle .lg { fill: #0A3024; } .salle .lg-c { fill: #C0954D; }
+  .salle .alc .top { fill: #F7E3E9; stroke: ${VIN}; stroke-width: 3.5; }
   .salle .lg-t { fill: #F3DFA8; font: 600 15px Inter, sans-serif; letter-spacing: 3px; text-anchor: middle; }
   .salle .lg-n { fill: #F3DFA8; font: 28px 'Great Vibes', cursive; text-anchor: middle; }
   .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm; }
   .card { border: 1px solid #D8C79C; border-radius: 2mm; padding: 1.5mm 2.5mm; break-inside: avoid; }
   .card .h { display: flex; justify-content: space-between; } .card b { font: 600 11pt 'Cormorant Garamond', serif; }
+  .legend { color: ${VIN}; font-weight: 600; white-space: nowrap; }
+  .legend i { display: inline-block; width: 3mm; height: 3mm; border-radius: 50%; background: ${VIN}; margin-right: 1mm; vertical-align: -.3mm; }
+  .alc-card { border-color: ${VIN}; }
+  .alc-b { font: 600 6.5pt Inter, sans-serif; font-style: normal; color: #fff; background: ${VIN}; border-radius: 9pt; padding: .3mm 1.5mm; margin-left: 1mm; vertical-align: 1pt; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .card span { font-size: 8pt; color: #6B7280; } .card p { margin: .5mm 0 0; font-size: 7.5pt; line-height: 1.35; color: #374151; }
 </style></head><body>
-<section class="page"><header><h1>Annie &amp; Daniel</h1><p>Plan de salle · ${escHtml(EVENT.jour)} · ${plan.tables} tables × ${plan.seats} places + loge</p></header>${svgEl.outerHTML}</section>
-<section class="page"><header><h1>Liste des tables</h1><p>À remettre au protocole</p></header><div class="grid">${cards}</div></section>
+<section class="page"><header><h1>Annie &amp; Daniel</h1><p>Plan de salle · ${escHtml(EVENT.jour)} · ${plan.tables} tables × ${plan.seats} places + loge${nAlc ? ` · <span class="legend"><i></i>${nAlc} table${nAlc > 1 ? 's' : ''} alcoolisée${nAlc > 1 ? 's' : ''}</span>` : ''}</p></header>${svgEl.outerHTML}</section>
+<section class="page"><header><h1>Liste des tables</h1><p>À remettre au protocole${nAlc ? ` · ${nAlc} table${nAlc > 1 ? 's' : ''} alcoolisée${nAlc > 1 ? 's' : ''}` : ''}</p></header><div class="grid">${cards}</div></section>
 </body></html>`);
+  w.document.close();
+  const go = () => setTimeout(() => { w.focus(); w.print(); }, 300);
+  (w.document.fonts ? w.document.fonts.ready : Promise.resolve()).then(go, go);
+  return true;
+}
+
+// Chevalets de table : une feuille A4 (portrait) par table, pliée en deux dans la largeur.
+// La moitié haute est imprimée à l'envers pour que le nom se lise des deux côtés une fois la feuille posée en tente.
+function printChevalets(list) {
+  const w = window.open('', '_blank');
+  if (!w) return false;
+  const face = (t) => {
+    const fs = Math.min(84, Math.round(1150 / Math.max(t.name.length, 8)));   // pt : réduit pour les noms longs
+    return `<div class="face"><div class="frame">
+      <p class="k">Table n° ${t.n}</p>
+      <p class="nm" style="font-size:${fs}pt">${escHtml(t.name)}</p>
+      <p class="orn">✦</p>
+      <p class="ft">Annie &amp; Daniel · 12 décembre 2026</p>
+    </div></div>`;
+  };
+  const sheets = list.map((t) => `<section class="sheet"><div class="half top">${face(t)}</div><div class="half">${face(t)}</div><i class="fold l"></i><i class="fold r"></i></section>`).join('');
+  w.document.write(`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Chevalets de table — Annie & Daniel</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4 portrait; margin: 0; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; padding: 0; color: #0A3024; }
+  .sheet { position: relative; width: 210mm; height: 297mm; overflow: hidden; page-break-after: always; break-after: page; }
+  .sheet:last-child { page-break-after: auto; break-after: auto; }
+  .half { height: 148.5mm; padding: 12mm 14mm; }
+  .half.top { transform: rotate(180deg); }
+  .face { height: 100%; border: .7mm solid #C0954D; padding: 1.6mm; }
+  .frame { height: 100%; border: .25mm solid #C0954D; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 8mm; }
+  .k { margin: 0; font: 600 11pt Inter, sans-serif; letter-spacing: .45em; text-transform: uppercase; color: #8A6A1F; }
+  .nm { margin: 4mm 0 0; font-family: 'Great Vibes', cursive; line-height: 1.1; color: #0A3024; overflow-wrap: anywhere; }
+  .orn { margin: 3mm 0 0; color: #C0954D; font-size: 12pt; }
+  .ft { margin: 3mm 0 0; font: italic 14pt 'Cormorant Garamond', serif; color: #5B4A1C; }
+  .fold { position: absolute; top: 148.5mm; width: 7mm; border-top: .3mm dashed #B9B9B9; }
+  .fold.l { left: 3mm; } .fold.r { right: 3mm; }
+  @media screen { body { background: #e7e3da; } .sheet { margin: 6mm auto; background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.15); } }
+</style></head><body>${sheets}</body></html>`);
   w.document.close();
   const go = () => setTimeout(() => { w.focus(); w.print(); }, 300);
   (w.document.fonts ? w.document.fonts.ready : Promise.resolve()).then(go, go);
@@ -778,13 +849,19 @@ function Tables({ data, onOpen, toast }) {
   const pick = (m) => { setMode(m); try { localStorage.setItem('ad-tables-mode', m); } catch {} };
   return html`
     <div className="space-y-4">
-      <div className="flex rounded-full border border-ivoire/10 p-0.5 sm:w-fit">
+      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-1 rounded-full border border-ivoire/10 p-0.5 sm:flex-none">
         ${[['list', 'Liste des tables'], ['salle', 'Disposition de la salle']].map(([k, l]) => html`<button key=${k} onClick=${() => pick(k)}
           className=${'flex-1 whitespace-nowrap rounded-full px-4 py-1.5 text-sm transition ' + (mode === k ? 'bg-or-300 font-semibold text-nuit' : 'text-ivoire/60 hover:text-ivoire')}>${l}</button>`)}
+      </div>
+      <button className=${btnLine + ' !py-2 sm:ml-auto'} title="Une feuille A4 par table, à plier en deux" onClick=${() => { if (!printChevalets(data.plan.list)) toast('Autorisez les fenêtres pop-up pour imprimer.'); }}>
+        <${Icon} name="print" />Imprimer les noms des tables</button>
       </div>
       ${mode === 'salle' ? html`<${Salle} data=${data} onOpen=${onOpen} toast=${toast} />` : html`<${TableList} data=${data} onOpen=${onOpen} />`}
     </div>`;
 }
+
+const AlcBadge = () => html`<span title="Table alcoolisée" className="inline-flex items-center gap-1 rounded-full bg-vin/25 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-vin-300"><${Icon} name="glass" className="h-3 w-3" />Alcool</span>`;
 
 function TableList({ data, onOpen }) {
   const plan = data.plan;
@@ -806,7 +883,7 @@ function TableList({ data, onOpen }) {
             <button key=${t.n} onClick=${() => onOpen(t.n)} style=${{ animationDelay: Math.min(i, 20) * 20 + 'ms' }}
               className=${'card rise group flex min-h-[10.5rem] flex-col p-4 text-left transition duration-300 hover:-translate-y-0.5 hover:border-or-300/40 ' + (full ? '!border-or-300/30 !bg-or-300/[0.06]' : '')}>
               <div className="flex items-baseline justify-between">
-                <span className="tnum text-[10px] uppercase tracking-[0.25em] text-ivoire/45">Table ${t.n}</span>
+                <span className="flex items-center gap-1.5"><span className="tnum text-[10px] uppercase tracking-[0.25em] text-ivoire/45">Table ${t.n}</span>${t.alcool && html`<${AlcBadge} />`}</span>
                 <span className=${'tnum text-xs ' + (full ? 'font-semibold text-or-200' : 'text-ivoire/50')}>${full ? 'Complète' : `${t.used}/${plan.seats}`}</span>
               </div>
               <span className="mt-1 truncate font-display text-[1.7rem] font-light leading-tight text-ivoire">${t.name}</span>
@@ -1099,6 +1176,10 @@ function App() {
     try { const d = await api('/api/guests', { method: 'POST', body: JSON.stringify({ action: 'tableName', table: n, name }) }); await load(); toast(`Table ${n} : ${d.name}`); return true; }
     catch (e) { toast(e.message); return false; }
   };
+  const setAlcool = async (n, alcool) => {
+    try { await api('/api/guests', { method: 'POST', body: JSON.stringify({ action: 'tableAlcool', table: n, alcool }) }); await load(); toast(alcool ? `Table ${n} : alcoolisée 🍷` : `Table ${n} : sans alcool`); return true; }
+    catch (e) { toast(e.message); return false; }
+  };
   const saved = (g, created) => { setForm(null); load(); toast(created ? 'Billet créé ✨' : 'Modifications enregistrées'); if (created) setShare(g.code); };
   const title = { home: 'Aperçu', guests: 'Invités', tables: 'Plan de table', scan: 'Scanner l’entrée' }[view];
 
@@ -1147,7 +1228,7 @@ function App() {
 
       ${form && data && html`<${GuestForm} guest=${form.guest} plan=${data.plan} onClose=${() => setForm(null)} onSaved=${saved} />`}
       ${share && html`<${ShareModal} code=${share} onClose=${() => setShare(null)} onChanged=${load} toast=${toast} />`}
-      ${table && data && html`<${TableModal} n=${table} data=${data} onClose=${() => setTable(null)} assign=${assign} rename=${rename} onShare=${(c) => { setTable(null); setShare(c); }} />`}
+      ${table && data && html`<${TableModal} n=${table} data=${data} onClose=${() => setTable(null)} assign=${assign} rename=${rename} setAlcool=${setAlcool} toast=${toast} onShare=${(c) => { setTable(null); setShare(c); }} />`}
       ${importing && html`<${ImportModal} onClose=${() => setImporting(false)} onDone=${(n) => { load(); if (n) toast(`${plural(n, 'invité')} importé${n > 1 ? 's' : ''} ✨`); }} />`}
       ${note && html`<div className="pop fixed bottom-24 left-1/2 z-[60] -translate-x-1/2 rounded-full border border-or-300/30 bg-nuit-700 px-5 py-2.5 text-sm text-or-100 shadow-2xl lg:bottom-8">${note}</div>`}
     </div>`;

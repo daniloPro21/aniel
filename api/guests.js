@@ -8,12 +8,13 @@
 // POST   /api/guests { action: 'shared', code }             -> marque l'invitation comme envoyée (WhatsApp)
 // POST   /api/guests { action: 'import', rows: [{ nom, prenom, telephone, personnes, presence, billetPhysique }] } -> import Excel
 // POST   /api/guests { action: 'tableName', table, name }  -> renomme une table (nom vide = nom par défaut)
+// POST   /api/guests { action: 'tableAlcool', table, alcool } -> marque une table comme alcoolisée (ou non)
 // GET    /api/guests?layout=1                              -> disposition de la salle
 // POST   /api/guests { action: 'layout', layout }           -> enregistre la disposition de la salle
 // PATCH  /api/guests?code=AD-XXXXXX { ...champs }           -> modifie une invitation (dont la table)
 // DELETE /api/guests?code=AD-XXXXXX   -> supprime une invitation
 const crypto = require('crypto');
-const { getDb, newCode, qrDataUrl, ensureQr, publicGuest, clean, TABLES, SEATS, parsePersonnes, defaultTableName, tableNames } = require('./_db');
+const { getDb, newCode, qrDataUrl, ensureQr, publicGuest, clean, TABLES, SEATS, parsePersonnes, defaultTableName, tableNames, tableMeta } = require('./_db');
 
 function safeEqual(a, b) {
   const x = Buffer.from(String(a || ''));
@@ -30,6 +31,9 @@ const listItem = ({ id, qr, created_at, checked_in_at, shared_at, responded_at, 
   ({ ...g, table: table_num || null, billetPhysique: Boolean(billet_physique), sharedAt: shared_at, checkedInAt: checked_in_at, respondedAt: responded_at, createdAt: created_at });
 const adminGuest = (g, names) => ({ ...publicGuest(g), tableName: g.table_num && names ? names[g.table_num] : null, telephone: g.telephone || '', source: g.source, billetPhysique: Boolean(g.billet_physique), sharedAt: g.shared_at, checkedInAt: g.checked_in_at, respondedAt: g.responded_at });
 const codeOf = (v) => (clean(v, 200).toUpperCase().match(/AD-[A-Z0-9]{6}/) || [])[0];
+
+// Table wedding_tables absente ou colonne manquante (script SQL pas encore lancé)
+const noTablesTable = (e) => ['42P01', 'PGRST205', '42703', 'PGRST204'].includes(e && e.code);
 
 const httpError = (status, message) => Object.assign(new Error(message), { status });
 
@@ -52,13 +56,13 @@ async function checkSeats(db, table, personnes, presence, selfId) {
   }
 }
 
-function summarize(all, names) {
+function summarize(all, { names, alcool }) {
   const coming = all.filter((g) => g.presence !== 'non');
   const seats = (list) => list.reduce((n, g) => n + (g.personnes || 1), 0);
   const tables = Array.from({ length: TABLES }, (_, i) => {
     const guests = coming.filter((g) => g.table === i + 1)
       .map(({ code, prenom, nom, personnes, presence }) => ({ code, prenom, nom, personnes, presence }));
-    return { n: i + 1, name: names[i + 1], custom: names[i + 1] !== defaultTableName(i + 1), used: seats(guests), guests };
+    return { n: i + 1, name: names[i + 1], custom: names[i + 1] !== defaultTableName(i + 1), alcool: Boolean(alcool[i + 1]), used: seats(guests), guests };
   });
   return {
     total: {
@@ -173,7 +177,7 @@ module.exports = async (req, res) => {
         res.setHeader('Content-Disposition', 'attachment; filename="invites-annie-daniel.csv"');
         return res.status(200).send('﻿' + lines.join('\n'));
       }
-      return res.status(200).json({ ...summarize(all, await tableNames(db)), guests });
+      return res.status(200).json({ ...summarize(all, await tableMeta(db)), guests });
     }
 
     if (req.method === 'POST') {
@@ -208,14 +212,26 @@ module.exports = async (req, res) => {
         const table = parseTable(b.table);
         if (!table) return res.status(400).json({ error: 'Table requise.' });
         const name = clean(b.name, 40);
-        const r = !name || name === defaultTableName(table)
-          ? await db.from('wedding_tables').delete().eq('num', table)
-          : await db.from('wedding_tables').upsert({ num: table, name, updated_at: new Date().toISOString() });
+        // nom vide => nom par défaut (on garde la ligne : elle peut porter l'option alcool)
+        const r = await db.from('wedding_tables').upsert({ num: table, name: name || defaultTableName(table), updated_at: new Date().toISOString() });
         if (r.error) {
-          if (r.error.code === '42P01' || r.error.code === 'PGRST205') return res.status(503).json({ error: 'Lancez d’abord le script SQL (table wedding_tables manquante).' });
+          if (noTablesTable(r.error)) return res.status(503).json({ error: 'Lancez d’abord le script SQL (table wedding_tables manquante).' });
           throw r.error;
         }
         return res.status(200).json({ table, name: name || defaultTableName(table) });
+      }
+
+      if (b.action === 'tableAlcool') {
+        const table = parseTable(b.table);
+        if (!table) return res.status(400).json({ error: 'Table requise.' });
+        const alcool = Boolean(b.alcool);
+        const name = (await tableNames(db))[table];   // name est obligatoire si la ligne n'existe pas encore
+        const r = await db.from('wedding_tables').upsert({ num: table, name, alcool, updated_at: new Date().toISOString() });
+        if (r.error) {
+          if (noTablesTable(r.error)) return res.status(503).json({ error: 'Lancez d’abord le script SQL (partie v7 de supabase.sql).' });
+          throw r.error;
+        }
+        return res.status(200).json({ table, alcool });
       }
 
       if (b.action === 'layout') {

@@ -85,15 +85,21 @@ const TABLE_NAMES = [
 ];
 const defaultTableName = (n) => TABLE_NAMES[n - 1] || `Table ${n}`;
 
-// Noms personnalisés enregistrés ; si la table wedding_tables n'existe pas encore, on garde les noms par défaut.
-async function tableNames(db) {
-  const names = {};
+// Noms personnalisés + tables alcoolisées enregistrés dans wedding_tables ;
+// si la table (ou la colonne alcool) n'existe pas encore, on garde les valeurs par défaut.
+async function tableMeta(db) {
+  const names = {}, alcool = {};
   for (let n = 1; n <= TABLES; n++) names[n] = defaultTableName(n);
-  const r = await db.from('wedding_tables').select('num,name');
-  if (!r.error) (r.data || []).forEach((t) => { if (t.num >= 1 && t.num <= TABLES && t.name) names[t.num] = t.name; });
-  return names;
+  const r = await db.from('wedding_tables').select('*');
+  if (!r.error) (r.data || []).forEach((t) => {
+    if (!(t.num >= 1 && t.num <= TABLES)) return;
+    if (t.name) names[t.num] = t.name;
+    if (t.alcool) alcool[t.num] = true;
+  });
+  return { names, alcool };
 }
+const tableNames = async (db) => (await tableMeta(db)).names;
 
 const clean = (v, max) => String(v ?? '').trim().replace(/\s+/g, ' ').slice(0, max);
 
-module.exports = { getDb, newCode, qrDataUrl, ensureQr, publicGuest, clean, siteUrl, TABLES, SEATS, MAX_PERSONNES, parsePersonnes, defaultTableName, tableNames };
+module.exports = { getDb, newCode, qrDataUrl, ensureQr, publicGuest, clean, siteUrl, TABLES, SEATS, MAX_PERSONNES, parsePersonnes, defaultTableName, tableNames, tableMeta };

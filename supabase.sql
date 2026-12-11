@@ -57,6 +57,9 @@ create table if not exists public.wedding_layout (
 );
 alter table public.wedding_layout enable row level security;
 
+-- v7 : tables alcoolisées (cochées depuis /admin > Tables, indiquées sur le plan imprimé)
+alter table public.wedding_tables add column if not exists alcool boolean not null default false;
+
 -- Sécurité : RLS activé et AUCUNE policy => la clé publique (anon) ne peut ni lire ni écrire.
 -- Seules les fonctions /api (avec la clé service_role, gardée côté serveur) accèdent aux données.
 alter table public.guests enable row level security;

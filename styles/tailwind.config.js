@@ -15,6 +15,7 @@ module.exports = {
         or: scale('or', [100, 200, 300, 400, 500, 600]),
         brule: scale('brule', [400, 500, 600]),
         ivoire: v('ivoire'),
+        vin: { DEFAULT: '#8B1E3F', 300: '#F08AA6' },   // tables alcoolisées (admin)
       },
       fontFamily: {
         display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
